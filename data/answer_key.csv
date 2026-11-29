@@ -1,0 +1,13 @@
+campaign_id,pattern
+C001,normal
+C002,normal
+C003,normal
+C004,slow_start
+C005,stalled
+C006,under
+C007,over
+C008,under
+C009,normal
+C010,normal
+C011,normal
+C012,stalled
