@@ -56,7 +56,7 @@ Pacing logic in Python; dashboard UI built with Lovable. The Python pipeline wri
 
 ### Streamlit version
 
-The same logic is also available as a small Streamlit app: summary tiles, a filterable pacing table, an Excel download and a chart for each campaign.
+The same logic is also available as a Streamlit app with the same look as the web dashboard: summary cards, a status strip, a searchable table with pacing bars and daily sparklines, an Excel download and an interactive delivery chart for each campaign. It follows your light or dark theme.
 
 ![Streamlit demo](docs/demo-screenshot.png)
 

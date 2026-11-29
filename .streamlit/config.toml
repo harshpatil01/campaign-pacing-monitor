@@ -1,0 +1,16 @@
+# Follows the viewer's light/dark preference; colours match the custom CSS in streamlit_app.py.
+[theme]
+primaryColor = "#1F2A44"
+font = "sans serif"
+
+[theme.light]
+primaryColor = "#1F2A44"
+backgroundColor = "#F6F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B2333"
+
+[theme.dark]
+primaryColor = "#8FB3E8"
+backgroundColor = "#0F1420"
+secondaryBackgroundColor = "#171E2D"
+textColor = "#E6E9EF"
