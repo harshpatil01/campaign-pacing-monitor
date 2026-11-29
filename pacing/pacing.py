@@ -45,7 +45,7 @@ def safe_divide(numerator: float, denominator: float) -> float:
 
 
 def classify_status(pacing_pct: float, projected_pct: float, days_elapsed: int, days_remaining: int) -> str:
-    """Give a campaign one status label. >>> HARSH WRITES THIS FUNCTION <<<
+    """Give a campaign one status label.
 
     Rules, checked in this order (thresholds are in pacing/config.py):
       1. Nothing elapsed yet (days_elapsed == 0)            -> "Not started"
@@ -62,7 +62,21 @@ def classify_status(pacing_pct: float, projected_pct: float, days_elapsed: int, 
     The tests in tests/test_classify_status.py describe exactly what is
     expected. Run them with:  pytest tests/test_classify_status.py
     """
-    raise NotImplementedError("Harsh: write the status rules here (see docstring).")
+    # Lifecycle checks first: pacing has no meaning before a campaign starts
+    # (pacing_pct is NaN) or after it ends (nothing left to fix).
+    if days_elapsed == 0:
+        return "Not started"
+    if days_remaining == 0:
+        return "Ended"
+
+    # Strict > and < so a value exactly on a threshold counts as fine.
+    if pacing_pct > config.OVERPACING_ABOVE:
+        return "Overpacing"
+    if projected_pct < config.AT_RISK_PROJECTED_BELOW:
+        return "At risk"
+    if pacing_pct < config.UNDERPACING_BELOW:
+        return "Underpacing"
+    return "On track"
 
 
 def pacing_metrics(

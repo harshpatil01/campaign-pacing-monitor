@@ -1,5 +1,4 @@
-"""Spec for classify_status. Harsh: make these pass, then add one test of
-your own at the bottom for a boundary you think is worth pinning down."""
+"""Spec for classify_status: one test per rule, plus the edge cases."""
 
 import math
 
@@ -42,4 +41,6 @@ def test_exactly_on_threshold_is_on_track():
     assert classify_status(0.95, 0.90, days_elapsed=10, days_remaining=10) == "On track"
 
 
-# TODO (Harsh): add one test of your own here.
+
+def test_ended_wins_even_if_it_overdelivered():
+    assert classify_status(1.30, 1.30, days_elapsed=30, days_remaining=0) == "Ended"
