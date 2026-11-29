@@ -1,28 +1,95 @@
 # Campaign Pacing Monitor
 
-A Python tool that checks whether ad campaigns are on track to deliver their booked impressions, and flags the ones that are not.
+A Python tool that checks every morning whether ad campaigns are on track to deliver the impressions that were booked, and flags the ones that need attention.
 
-> Work in progress. Personal project, built on fully synthetic data.
+**Context:** personal project · fully synthetic data · built with AI assistance (see [Authorship](#authorship)).
 
-## Status
+![Pacing report preview](docs/report-preview.png)
 
-- [x] Milestone 1: synthetic campaign data generator
-- [x] Milestone 2: pacing logic and tests
-- [x] Milestone 3: daily pacing report (Excel + charts)
-- [ ] Milestone 4: full README and screenshots
+## The problem
 
-## Quick start
+In digital advertising operations, each campaign is sold with a fixed number of impressions to be delivered between a start and end date. If delivery falls behind and nobody notices, the campaign under-delivers and the publisher has to give credit or make goods. If it runs too fast, the budget is spent early and the campaign disappears before its end date.
+
+Checking this by hand in spreadsheets is slow, and a campaign that has quietly stalled can look fine in overall totals for days. This project automates the daily check: it works out where each campaign is, where it should be, and where it will end up at its current speed.
+
+## What it does
+
+- Reads booked campaigns and their daily delivery from CSV files
+- Calculates pacing, a 7-day run rate and a projected end-of-flight delivery for each campaign
+- Gives each campaign a status: **At risk**, **Underpacing**, **Overpacing**, **On track**, **Not started** or **Ended**
+- Writes a colour-coded Excel report, sorted with the most urgent campaigns first
+- Draws a delivery-vs-target chart for every flagged campaign
+- Prints a short summary to the terminal
+
+## Example output
+
+```text
+Pacing report as of 2026-11-20 — 12 campaigns
+At risk        5
+Overpacing     1
+On track       4
+Not started    1
+Ended          1
+
+Needs attention:
+  C005  At risk      pacing  72.5%  projected  52.5%  2026Q4_BrightwaterTelecom_CTV
+  C012  At risk      pacing  71.6%  projected  58.5%  2026Q4_TidewellWater_Video
+  C006  At risk      pacing  67.3%  projected  67.3%  2026Q4_PebblePetFood_Display
+  C008  At risk      pacing  69.1%  projected  68.9%  2026Q4_JuniperBank_Native
+  C004  At risk      pacing  71.5%  projected  78.3%  2026Q4_MossLaneFurniture_Display
+  C007  Overpacing   pacing 137.4%  projected 135.4%  2026Q4_VelaTravel_Video
+```
+
+A stalled campaign: delivery was ahead of target, then almost stopped. Overall pacing (72.5%) looks only mildly behind, but the projection at the current run rate shows it will finish at about half of what was booked.
+
+![Stalled campaign chart](docs/chart-stalled-C005.png)
+
+## Tech stack
+
+Python 3.11+, pandas, NumPy, matplotlib, openpyxl, pytest.
+
+## Data
+
+All advertisers, campaigns and numbers are made up by `pacing/generate_data.py`. The generator is seeded, so it produces the same files every time. No real client, campaign or company data is used.
+
+| File | One row per | Columns |
+|---|---|---|
+| `data/campaigns.csv` | booked campaign | campaign_id, campaign_name, advertiser, format, start_date, end_date, booked_impressions, budget_eur |
+| `data/daily_delivery.csv` | campaign per day | date, campaign_id, impressions, clicks, spend_eur |
+| `data/answer_key.csv` | campaign | campaign_id, pattern (used only to test the monitor) |
+
+The generator plants realistic delivery patterns: healthy campaigns, a slow start, two stalls, steady under-delivery and over-delivery, plus one finished and one not-yet-started campaign. Daily volume includes weekday/weekend variation and about ±10% random noise. The report date is fixed at 2026-11-20 so results are reproducible.
+
+## How to run
 
 ```bash
+git clone https://github.com/harshpatil01/campaign-pacing-monitor.git
+cd campaign-pacing-monitor
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pacing.generate_data   # writes data/campaigns.csv and data/daily_delivery.csv
+
+python -m pacing.generate_data   # optional: regenerates the CSVs in data/
+python -m pacing.report          # writes output/pacing_report_2026-11-20.xlsx and output/charts/
 pytest                           # runs the tests
-python -m pacing.report          # writes output/pacing_report_<date>.xlsx and charts
 ```
 
-## How pacing is calculated
+## Project structure
+
+```text
+campaign-pacing-monitor/
+├── data/                  synthetic input CSVs + answer key
+├── docs/                  images used in this README
+├── pacing/
+│   ├── config.py          report date and status thresholds
+│   ├── generate_data.py   synthetic data generator
+│   ├── pacing.py          pacing maths and status rules
+│   └── report.py          Excel report, charts, console summary
+├── tests/                 pytest tests
+└── requirements.txt
+```
+
+## How it works
 
 | Metric | Formula |
 |---|---|
@@ -32,19 +99,42 @@ python -m pacing.report          # writes output/pacing_report_<date>.xlsx and c
 | Projected total | delivered + run rate × days remaining |
 | Projected % | projected total ÷ booked impressions |
 
-Status rules, checked in order (thresholds in `pacing/config.py`): Not started, Ended, Overpacing (pacing above 110%), At risk (projected below 90%), Underpacing (pacing below 95%), otherwise On track.
+Status rules, checked in this order (thresholds in `pacing/config.py`):
 
-## Data
+1. No days elapsed → **Not started**
+2. No days remaining → **Ended**
+3. Pacing above 110% → **Overpacing**
+4. Projected below 90% of booked → **At risk**
+5. Pacing below 95% → **Underpacing**
+6. Otherwise → **On track**
 
-All advertisers, campaigns and numbers are made up by `pacing/generate_data.py` (seeded, so it is reproducible). No real client or company data is used.
+"At risk" is checked before "Underpacing" because a campaign that will miss its booking needs action now, while one that is slightly behind but recovering only needs watching.
 
-| File | One row per | Columns |
-|---|---|---|
-| `data/campaigns.csv` | booked campaign | campaign_id, campaign_name, advertiser, format, start_date, end_date, booked_impressions, budget_eur |
-| `data/daily_delivery.csv` | campaign per day | date, campaign_id, impressions, clicks, spend_eur |
-| `data/answer_key.csv` | campaign | campaign_id, pattern (the delivery problem planted in the data, used only to validate the monitor) |
+## Results
 
-The report date is fixed at 2026-11-20, so delivery data runs up to 2026-11-19. Planted patterns: normal, slow start, stalled, under-delivering and over-delivering campaigns, plus one finished and one not-yet-started campaign.
+On the synthetic dataset, the monitor flags all 6 campaigns with a planted problem and leaves all healthy live campaigns as "On track". This is checked automatically by `tests/test_against_answer_key.py`. The test suite has 23 tests, covering the pacing maths (including not started, ended, zero booked and stalled cases), the status rules and the report output.
+
+This shows the logic is correct on data built to test it. It does not show how well the thresholds would work on real campaign data.
+
+## Limitations
+
+- Assumes even (linear) delivery across the flight. Real campaigns are often planned with front-loading or day-parting.
+- The 7-day run rate reacts slowly to very recent changes and ignores known upcoming events, such as holidays.
+- Thresholds are fixed values, not tuned on real data.
+- Reads CSV files only. There is no connection to an ad server or reporting API.
+
+## Possible improvements
+
+- A separate "Stalled" status when the recent run rate collapses
+- A Streamlit dashboard instead of the Excel file
+- Alert messages, such as email or chat text, for flagged campaigns
+- A campaign naming-convention checker
+- A SQL (DuckDB) version of the pacing calculation
+- A scheduled GitHub Action that runs the report daily
+
+## Authorship
+
+I chose and scoped this project. The code was written with an AI coding assistant (Claude), and the commit history shows this through co-author lines. The idea is inspired by the kind of daily pacing checks done in ad operations. It is an independent rebuild using synthetic data, not a copy of any employer's tool or process.
 
 ## License
 
