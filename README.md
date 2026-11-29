@@ -2,6 +2,8 @@
 
 A Python tool that checks every morning whether ad campaigns are on track to deliver the impressions that were booked, and flags the ones that need attention.
 
+**[▶ Live demo](https://campaign-pacing-monitor.streamlit.app)** (no install needed) · [Run it locally](#how-to-run)
+
 **Context:** personal project · fully synthetic data · built with AI assistance (see [Authorship](#authorship)).
 
 ![Pacing report preview](docs/report-preview.png)
@@ -50,7 +52,7 @@ The same logic is available as a small web app built with Streamlit: summary til
 
 ![Streamlit demo](docs/demo-screenshot.png)
 
-Run it locally with `streamlit run streamlit_app.py`.
+Try it online at **[campaign-pacing-monitor.streamlit.app](https://campaign-pacing-monitor.streamlit.app)** (hosted free on Streamlit Community Cloud; if it has been idle it may take about 30 seconds to wake up), or run it locally with `streamlit run streamlit_app.py`.
 
 ## Tech stack
 
