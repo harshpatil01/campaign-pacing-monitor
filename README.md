@@ -81,6 +81,48 @@ Sample output: [email HTML](docs/sample-alert/email.html) · [Teams card JSON](d
 
 This is a portfolio demo on synthetic data. It is not deployed at any company.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Delivery data<br/>campaigns.csv · daily_delivery.csv"] --> B["Python pacing engine<br/>pacing metrics · status rules · 38 tests"]
+    B --> C["Outputs<br/>Excel report · charts · pacing.json"]
+    C --> D["Web dashboard<br/>(Lovable, reads pacing.json)"]
+    C --> E["Streamlit app<br/>(fallback)"]
+    C --> F["Alert job<br/>GitHub Actions"]
+    F --> G["Email digest · Teams card · Slack message"]
+    H["Optional AI summary<br/>(checked against the report)"] -.-> F
+```
+
+The Python engine is the only place where numbers and statuses are calculated. Everything to its right only displays or sends what it produced, so the dashboard, the Excel file and the alert always agree.
+
+## How this would run at an agency
+
+This is a portfolio demo on synthetic data. It is not used at any company. The scenario below describes how the same design would fit into a real ad operations day.
+
+**06:30: data lands.** The ad server or DSP exports yesterday's delivery per campaign (a scheduled report to cloud storage or an API pull). In this repo that step is replaced by `generate_data.py`.
+
+**06:45: the pacing job runs.** A scheduled job (GitHub Actions here; Azure Functions, Airflow or Power Automate elsewhere) runs the pacing engine, writes the Excel report and `pacing.json`, and builds the alert.
+
+**07:00: the team gets the alert.** The ad ops channel in Teams gets one card: "5 at risk, 1 overpacing", with one action line per campaign. Account managers get the email digest with the Excel file attached.
+
+**Morning stand-up: work the list, most urgent first.**
+
+| Status | Typical action |
+|---|---|
+| At risk | Raise line-item priority, widen targeting or inventory, or agree a make-good or extension with the client before the flight ends |
+| Underpacing | Watch it. Check targeting, creatives and frequency caps before it becomes at risk |
+| Overpacing | Cap daily delivery or switch to even pacing so the budget lasts until the end date |
+| On track | No action |
+
+**During the day:** anyone can open the dashboard to see a campaign's delivery curve against its target before calling the client.
+
+**What a production version would need on top of this demo:**
+- A real data connector and a daily schedule instead of fixed synthetic files
+- Sign-in on the dashboard, because real campaign data is confidential
+- Targets that follow the planned flight shape (front-loading, day-parting, holidays) instead of a straight line
+- Alert routing per team or advertiser, plus a record of who acknowledged which alert
+
 ## Tech stack
 
 Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest, GitHub Actions, Anthropic API (optional, for the alert summary). Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts).
