@@ -8,7 +8,7 @@ A Python tool that checks whether ad campaigns are on track to deliver their boo
 
 - [x] Milestone 1: synthetic campaign data generator
 - [x] Milestone 2: pacing logic and tests
-- [ ] Milestone 3: daily pacing report (Excel + charts)
+- [x] Milestone 3: daily pacing report (Excel + charts)
 - [ ] Milestone 4: full README and screenshots
 
 ## Quick start
@@ -19,6 +19,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pacing.generate_data   # writes data/campaigns.csv and data/daily_delivery.csv
 pytest                           # runs the tests
+python -m pacing.report          # writes output/pacing_report_<date>.xlsx and charts
 ```
 
 ## How pacing is calculated
