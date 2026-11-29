@@ -2,7 +2,7 @@
 
 A Python tool that checks every morning whether ad campaigns are on track to deliver the impressions that were booked, and flags the ones that need attention.
 
-**[▶ Live demo](https://campaign-pacing-monitor.streamlit.app)** (no install needed) · [Run it locally](#how-to-run)
+**[▶ Live dashboard](https://campaign-pacing-monitor.lovable.app)** (no install needed) · [Streamlit version](https://campaign-pacing-monitor.streamlit.app) · [Run it locally](#how-to-run)
 
 **Context:** personal project · fully synthetic data · built with AI assistance (see [Authorship](#authorship)).
 
@@ -46,17 +46,25 @@ A stalled campaign: delivery was ahead of target, then almost stopped. Overall p
 
 ![Stalled campaign chart](docs/chart-stalled-C005.png)
 
-## Interactive demo
+## Interactive dashboard
 
-The same logic is available as a small web app built with Streamlit: summary tiles, a filterable pacing table, an Excel download and a chart for each campaign.
+**[campaign-pacing-monitor.lovable.app](https://campaign-pacing-monitor.lovable.app)**: a web dashboard with summary cards, a status overview, a filterable campaign table with pacing bars and daily sparklines, and a delivery chart for each campaign.
+
+![Pacing dashboard](docs/lovable-dashboard.png)
+
+Pacing logic in Python; dashboard UI built with Lovable. The Python pipeline writes [`web_data/pacing.json`](web_data/pacing.json), and the dashboard reads that file straight from this repository when the page loads. It shows the statuses and figures exactly as Python calculated them and does not recalculate anything, so the two cannot disagree.
+
+### Streamlit version
+
+The same logic is also available as a small Streamlit app: summary tiles, a filterable pacing table, an Excel download and a chart for each campaign.
 
 ![Streamlit demo](docs/demo-screenshot.png)
 
-Try it online at **[campaign-pacing-monitor.streamlit.app](https://campaign-pacing-monitor.streamlit.app)** (hosted free on Streamlit Community Cloud; if it has been idle it may take about 30 seconds to wake up), or run it locally with `streamlit run streamlit_app.py`.
+Try it at **[campaign-pacing-monitor.streamlit.app](https://campaign-pacing-monitor.streamlit.app)** (hosted free on Streamlit Community Cloud; if it has been idle it may take about 30 seconds to wake up), or run it locally with `streamlit run streamlit_app.py`.
 
 ## Tech stack
 
-Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest.
+Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest. Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts).
 
 ## Data
 
@@ -154,7 +162,7 @@ This shows the logic is correct on data built to test it. It does not show how w
 
 ## Authorship
 
-I chose and scoped this project. The code was written with an AI coding assistant (Claude), and the commit history shows this through co-author lines. The idea is inspired by the kind of daily pacing checks done in ad operations. It is an independent rebuild using synthetic data, not a copy of any employer's tool or process.
+I chose and scoped this project. The code was written with an AI coding assistant (Claude), and the commit history shows this through co-author lines. The web dashboard UI was generated with Lovable from prompts I reviewed and refined. The idea is inspired by the kind of daily pacing checks done in ad operations. It is an independent rebuild using synthetic data, not a copy of any employer's tool or process.
 
 ## License
 
