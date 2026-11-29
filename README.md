@@ -7,7 +7,7 @@ A Python tool that checks whether ad campaigns are on track to deliver their boo
 ## Status
 
 - [x] Milestone 1: synthetic campaign data generator
-- [ ] Milestone 2: pacing logic and tests
+- [x] Milestone 2: pacing logic and tests
 - [ ] Milestone 3: daily pacing report (Excel + charts)
 - [ ] Milestone 4: full README and screenshots
 
@@ -18,7 +18,20 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pacing.generate_data   # writes data/campaigns.csv and data/daily_delivery.csv
+pytest                           # runs the tests
 ```
+
+## How pacing is calculated
+
+| Metric | Formula |
+|---|---|
+| Expected to date | booked impressions × days elapsed ÷ flight days |
+| Pacing % | delivered ÷ expected to date |
+| Run rate | average daily impressions over the last 7 days |
+| Projected total | delivered + run rate × days remaining |
+| Projected % | projected total ÷ booked impressions |
+
+Status rules, checked in order (thresholds in `pacing/config.py`): Not started, Ended, Overpacing (pacing above 110%), At risk (projected below 90%), Underpacing (pacing below 95%), otherwise On track.
 
 ## Data
 

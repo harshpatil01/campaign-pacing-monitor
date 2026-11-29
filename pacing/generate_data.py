@@ -13,15 +13,13 @@ Run from the repo root:
     python -m pacing.generate_data
 """
 
-from datetime import date, timedelta
-from pathlib import Path
-
+from datetime import timedelta
 import numpy as np
 import pandas as pd
 
+from pacing.config import AS_OF, DATA_DIR  # report date; data runs up to the day before
+
 SEED = 42
-AS_OF = date(2026, 11, 20)  # the "today" of the report; data runs up to the day before
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 # Rough industry-style numbers per ad format: cost per 1,000 impressions (CPM)
 # and click-through rate (CTR). Plausible, not taken from any real company.
