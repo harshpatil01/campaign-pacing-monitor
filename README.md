@@ -132,6 +132,12 @@ This shows the logic is correct on data built to test it. It does not show how w
 - A SQL (DuckDB) version of the pacing calculation
 - A scheduled GitHub Action that runs the report daily
 
+## What I learned
+
+- Pacing alone can hide problems. A stalled campaign can look only slightly behind overall, but projecting at the recent run rate shows it will miss its booking badly.
+- Testing against data with known, planted problems is a simple way to check that monitoring logic flags the right campaigns.
+- Merging stacked pull requests in the wrong order can send changes to the wrong branch, so merge order matters.
+
 ## Authorship
 
 I chose and scoped this project. The code was written with an AI coding assistant (Claude), and the commit history shows this through co-author lines. The idea is inspired by the kind of daily pacing checks done in ad operations. It is an independent rebuild using synthetic data, not a copy of any employer's tool or process.
