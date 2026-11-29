@@ -1,0 +1,64 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          {
+            "type": "TextBlock",
+            "text": "Pacing alert 20 Nov 2026: 5 at risk, 1 overpacing",
+            "weight": "Bolder",
+            "size": "Medium",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "- C005 2026Q4_BrightwaterTelecom_CTV: projected to finish at 52.5% of booked (about 285,245 impressions short) with 12 days left. Raise delivery or plan a make-good.\n- C012 2026Q4_TidewellWater_Video: projected to finish at 58.5% of booked (about 290,411 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C006 2026Q4_PebblePetFood_Display: projected to finish at 67.3% of booked (about 817,263 impressions short) with 21 days left. Raise delivery or plan a make-good.\n- C008 2026Q4_JuniperBank_Native: projected to finish at 68.9% of booked (about 373,641 impressions short) with 3 days left. Raise delivery or plan a make-good.\n- C004 2026Q4_MossLaneFurniture_Display: projected to finish at 78.3% of booked (about 433,317 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C007 2026Q4_VelaTravel_Video: pacing at 137.4%. Cap daily delivery so it does not run out before its end date.",
+            "wrap": true
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "C005",
+                "value": "At risk · pacing 72.5% · projected 52.5%"
+              },
+              {
+                "title": "C012",
+                "value": "At risk · pacing 71.6% · projected 58.5%"
+              },
+              {
+                "title": "C006",
+                "value": "At risk · pacing 67.3% · projected 67.3%"
+              },
+              {
+                "title": "C008",
+                "value": "At risk · pacing 69.1% · projected 68.9%"
+              },
+              {
+                "title": "C004",
+                "value": "At risk · pacing 71.5% · projected 78.3%"
+              },
+              {
+                "title": "C007",
+                "value": "Overpacing · pacing 137.4% · projected 135.4%"
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.OpenUrl",
+            "title": "Open dashboard",
+            "url": "https://campaign-pacing-monitor.lovable.app"
+          }
+        ]
+      }
+    }
+  ]
+}

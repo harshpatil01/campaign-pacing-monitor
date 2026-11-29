@@ -1,0 +1,52 @@
+name: Pacing alert
+
+# Runs on every push to main and on demand ("Run workflow" button).
+# Default is a dry run: it builds the alert email and Teams/Slack cards as
+# preview files and shows the summary on the run page. Nothing is sent unless
+# "send" is ticked AND the matching secrets are set in the repo settings.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send to configured channels (needs secrets)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build pacing alert
+        env:
+          # All optional. Missing values just switch that feature off.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_RECIPIENTS: ${{ secrets.ALERT_RECIPIENTS }}
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python -m pacing.alerts ${{ inputs.send && '--send' || '' }}
+
+      - name: Upload alert previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacing-alert-preview
+          path: output/alerts/
