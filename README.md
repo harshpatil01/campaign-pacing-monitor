@@ -79,6 +79,7 @@ pip install -r requirements.txt
 
 python -m pacing.generate_data   # optional: regenerates the CSVs in data/
 python -m pacing.report          # writes output/pacing_report_2026-11-20.xlsx and output/charts/
+python -m pacing.export          # writes web_data/pacing.json for web dashboards
 pytest                           # runs the tests
 streamlit run streamlit_app.py   # opens the interactive demo in your browser
 ```
@@ -93,7 +94,8 @@ campaign-pacing-monitor/
 │   ├── config.py          report date and status thresholds
 │   ├── generate_data.py   synthetic data generator
 │   ├── pacing.py          pacing maths and status rules
-│   └── report.py          Excel report, charts, console summary
+│   ├── report.py          Excel report, charts, console summary
+│   └── export.py          JSON export for web dashboards
 ├── web_data/              pacing.json (exported results for web front ends)
 ├── tests/                 pytest tests
 ├── streamlit_app.py       interactive web demo
