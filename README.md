@@ -94,6 +94,7 @@ campaign-pacing-monitor/
 │   ├── generate_data.py   synthetic data generator
 │   ├── pacing.py          pacing maths and status rules
 │   └── report.py          Excel report, charts, console summary
+├── web_data/              pacing.json (exported results for web front ends)
 ├── tests/                 pytest tests
 ├── streamlit_app.py       interactive web demo
 └── requirements.txt
