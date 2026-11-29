@@ -22,6 +22,7 @@ Checking this by hand in spreadsheets is slow, and a campaign that has quietly s
 - Writes a colour-coded Excel report, sorted with the most urgent campaigns first
 - Draws a delivery-vs-target chart for every flagged campaign
 - Prints a short summary to the terminal
+- Builds an alert email and a Teams/Slack card for flagged campaigns, with an optional AI-written summary ([see below](#pacing-alerts))
 
 ## Example output
 
@@ -62,9 +63,27 @@ The same logic is also available as a Streamlit app with the same look as the we
 
 Try it at **[campaign-pacing-monitor.streamlit.app](https://campaign-pacing-monitor.streamlit.app)** (hosted free on Streamlit Community Cloud; if it has been idle it may take about 30 seconds to wake up), or run it locally with `streamlit run streamlit_app.py`.
 
+## Pacing alerts
+
+An ad ops team doesn't want to open a dashboard to find out something is wrong. `python -m pacing.alerts` turns the report into an alert people can act on:
+
+- **HTML email digest** with a subject line like *"Pacing alert 20 Nov 2026: 5 at risk, 1 overpacing"*, summary cards, a colour-coded table of flagged campaigns, a link to the dashboard and the Excel report attached. It uses only tables and inline styles, so it renders in Outlook and Gmail.
+- **Microsoft Teams card** (Adaptive Card for a Teams Workflows webhook) and a **Slack message** (Block Kit) with the same content.
+- **"What needs action today" summary.** If an Anthropic API key is set, Claude writes it from the flagged rows. Its answer is used only if code checks pass: every campaign it names must be flagged, and every percentage must appear in the report. Otherwise, or with no key, a rule-based template writes it. The alert never depends on the AI, and the AI never changes a number or status.
+
+![Sample alert email](docs/sample-alert.png)
+
+Sample output: [email HTML](docs/sample-alert/email.html) · [Teams card JSON](docs/sample-alert/teams_card.json) · [Slack JSON](docs/sample-alert/slack_message.json) · [summary](docs/sample-alert/summary.md). The sample uses the rule-based summary.
+
+**Safe by default.** It runs as a dry run and writes these previews to `output/alerts/` without sending anything. With `--send`, it delivers only to channels configured through environment variables (`SMTP_USER`, `SMTP_PASSWORD`, `ALERT_RECIPIENTS`, `TEAMS_WEBHOOK_URL`, `SLACK_WEBHOOK_URL`, `ANTHROPIC_API_KEY`). No secret or address is stored in the repo. Settings that aren't secret (which statuses alert, dashboard link, AI model) are in [`alerts.toml`](alerts.toml).
+
+**Runs in GitHub Actions.** [`.github/workflows/pacing-alert.yml`](.github/workflows/pacing-alert.yml) runs the tests and builds the alert on every push to `main`, or on demand with *Run workflow*. Each run shows the summary on its run page and uploads the previews as a downloadable artifact. Sending happens only when *send* is ticked and the secrets exist. In a real team this would run on a morning schedule. This repo doesn't, because the data is synthetic and fixed, so every alert would be identical.
+
+This is a portfolio demo on synthetic data. It is not deployed at any company.
+
 ## Tech stack
 
-Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest. Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts).
+Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest, GitHub Actions, Anthropic API (optional, for the alert summary). Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts).
 
 ## Data
 
@@ -90,6 +109,7 @@ pip install -r requirements.txt
 python -m pacing.generate_data   # optional: regenerates the CSVs in data/
 python -m pacing.report          # writes output/pacing_report_2026-11-20.xlsx and output/charts/
 python -m pacing.export          # writes web_data/pacing.json for web dashboards
+python -m pacing.alerts          # dry run: writes the alert email and Teams/Slack previews to output/alerts/
 pytest                           # runs the tests
 streamlit run streamlit_app.py   # opens the interactive demo in your browser
 ```
@@ -105,9 +125,12 @@ campaign-pacing-monitor/
 │   ├── generate_data.py   synthetic data generator
 │   ├── pacing.py          pacing maths and status rules
 │   ├── report.py          Excel report, charts, console summary
-│   └── export.py          JSON export for web dashboards
+│   ├── export.py          JSON export for web dashboards
+│   └── alerts.py          alert email, Teams/Slack cards, AI summary with checks
 ├── web_data/              pacing.json (exported results for web front ends)
 ├── tests/                 pytest tests
+├── .github/workflows/     pacing-alert.yml (tests + alert preview on push / on demand)
+├── alerts.toml            alert settings (no secrets)
 ├── streamlit_app.py       interactive web demo
 └── requirements.txt
 ```
@@ -135,7 +158,7 @@ Status rules, checked in this order (thresholds in `pacing/config.py`):
 
 ## Results
 
-On the synthetic dataset, the monitor flags all 6 campaigns with a planted problem and leaves all healthy live campaigns as "On track". This is checked automatically by `tests/test_against_answer_key.py`. The test suite has 23 tests, covering the pacing maths (including not started, ended, zero booked and stalled cases), the status rules and the report output.
+On the synthetic dataset, the monitor flags all 6 campaigns with a planted problem and leaves all healthy live campaigns as "On track". This is checked automatically by `tests/test_against_answer_key.py`. The test suite has 38 tests, covering the pacing maths (including not started, ended, zero booked and stalled cases), the status rules, the report output and the alerts. The alert tests fake the email, webhook and AI calls, including an AI answer with an invented number, which must be rejected.
 
 This shows the logic is correct on data built to test it. It does not show how well the thresholds would work on real campaign data.
 
@@ -149,10 +172,9 @@ This shows the logic is correct on data built to test it. It does not show how w
 ## Possible improvements
 
 - A separate "Stalled" status when the recent run rate collapses
-- Alert messages, such as email or chat text, for flagged campaigns
 - A campaign naming-convention checker
 - A SQL (DuckDB) version of the pacing calculation
-- A scheduled GitHub Action that runs the report daily
+- Compare with yesterday's run so alerts only mention what changed
 
 ## What I learned
 

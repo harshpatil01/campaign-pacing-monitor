@@ -1,0 +1,24 @@
+# Settings for the pacing alert (python -m pacing.alerts).
+# Status thresholds live in pacing/config.py. Secrets (SMTP password, API key,
+# webhook URLs, recipient addresses) are read from environment variables only,
+# never from this file, so nothing private ends up in git.
+
+[alert]
+# Which statuses count as "needs attention".
+statuses = ["At risk", "Underpacing", "Overpacing"]
+subject_prefix = "Pacing alert"
+dashboard_url = "https://campaign-pacing-monitor.lovable.app"
+# If nothing is flagged, still send an "all clear" message?
+send_when_nothing_flagged = false
+
+[email]
+smtp_host = "smtp.gmail.com"
+smtp_port = 465  # SSL
+attach_excel = true
+
+[ai]
+# The summary falls back to a fixed template when this is false, when
+# ANTHROPIC_API_KEY is not set, or when the AI answer fails the checks.
+enabled = true
+model = "claude-opus-5-5"
+max_bullets = 5
