@@ -44,9 +44,17 @@ A stalled campaign: delivery was ahead of target, then almost stopped. Overall p
 
 ![Stalled campaign chart](docs/chart-stalled-C005.png)
 
+## Interactive demo
+
+The same logic is available as a small web app built with Streamlit: summary tiles, a filterable pacing table, an Excel download and a chart for each campaign.
+
+![Streamlit demo](docs/demo-screenshot.png)
+
+Run it locally with `streamlit run streamlit_app.py`.
+
 ## Tech stack
 
-Python 3.11+, pandas, NumPy, matplotlib, openpyxl, pytest.
+Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest.
 
 ## Data
 
@@ -72,6 +80,7 @@ pip install -r requirements.txt
 python -m pacing.generate_data   # optional: regenerates the CSVs in data/
 python -m pacing.report          # writes output/pacing_report_2026-11-20.xlsx and output/charts/
 pytest                           # runs the tests
+streamlit run streamlit_app.py   # opens the interactive demo in your browser
 ```
 
 ## Project structure
@@ -86,6 +95,7 @@ campaign-pacing-monitor/
 │   ├── pacing.py          pacing maths and status rules
 │   └── report.py          Excel report, charts, console summary
 ├── tests/                 pytest tests
+├── streamlit_app.py       interactive web demo
 └── requirements.txt
 ```
 
@@ -126,7 +136,6 @@ This shows the logic is correct on data built to test it. It does not show how w
 ## Possible improvements
 
 - A separate "Stalled" status when the recent run rate collapses
-- A Streamlit dashboard instead of the Excel file
 - Alert messages, such as email or chat text, for flagged campaigns
 - A campaign naming-convention checker
 - A SQL (DuckDB) version of the pacing calculation

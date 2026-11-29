@@ -68,8 +68,8 @@ def sort_by_urgency(report: pd.DataFrame) -> pd.DataFrame:
     return report.assign(_rank=rank).sort_values(["_rank", "projected_pct"]).drop(columns="_rank")
 
 
-def write_excel(report: pd.DataFrame, path: Path) -> None:
-    """Save the report as a formatted Excel sheet."""
+def write_excel(report: pd.DataFrame, path) -> None:
+    """Save the report as a formatted Excel sheet (path can also be an in-memory buffer)."""
     columns = ["status"] + [c for c in HEADERS if c != "status"]  # status first: it's what people scan for
     sheet = report[columns].rename(columns=HEADERS)
 
@@ -98,7 +98,7 @@ def write_excel(report: pd.DataFrame, path: Path) -> None:
                 cell.fill = PatternFill("solid", start_color=colour)
 
 
-def plot_campaign(row: pd.Series, delivery: pd.DataFrame, path: Path) -> None:
+def build_chart(row: pd.Series, delivery: pd.DataFrame) -> plt.Figure:
     """Cumulative delivery vs the ideal even line, plus the projection to the end date."""
     own = delivery[(delivery["campaign_id"] == row.campaign_id) & (delivery["date"] < pd.Timestamp(config.AS_OF))]
     own = own.sort_values("date")
@@ -120,6 +120,12 @@ def plot_campaign(row: pd.Series, delivery: pd.DataFrame, path: Path) -> None:
     ax.legend(frameon=False, fontsize=8, loc="upper left")
     fig.autofmt_xdate()
     fig.tight_layout()
+    return fig
+
+
+def plot_campaign(row: pd.Series, delivery: pd.DataFrame, path: Path) -> None:
+    """Save the campaign chart as a PNG file."""
+    fig = build_chart(row, delivery)
     fig.savefig(path)
     plt.close(fig)
 
