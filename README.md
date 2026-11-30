@@ -4,6 +4,8 @@ A Python tool that checks every morning whether ad campaigns are on track to del
 
 **[▶ Live dashboard](https://campaign-pacing-monitor.lovable.app)** (no install needed) · [Streamlit version](https://campaign-pacing-monitor.streamlit.app) · [Run it locally](#how-to-run)
 
+**▶ 2-minute demo video:** _coming soon_ <!-- Replace with: [Watch the 2-minute demo](VIDEO_LINK) -->
+
 **Context:** personal project · fully synthetic data · built with AI assistance (see [Authorship](#authorship)).
 
 ![Pacing report preview](docs/report-preview.png)
@@ -23,6 +25,27 @@ Checking this by hand in spreadsheets is slow, and a campaign that has quietly s
 - Draws a delivery-vs-target chart for every flagged campaign
 - Prints a short summary to the terminal
 - Builds an alert email and a Teams/Slack card for flagged campaigns, with an optional AI-written summary ([see below](#pacing-alerts))
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Synthetic data<br/>campaigns.csv<br/>daily_delivery.csv"] --> B["Python pacing engine<br/>pacing.py<br/>pacing %, run rate,<br/>projection, status"]
+    B --> C["Excel report + charts<br/>report.py"]
+    B --> D["pacing.json<br/>export.py"]
+    D --> E["Lovable dashboard<br/>React, reads JSON<br/>from GitHub"]
+    B --> F["Streamlit app<br/>streamlit_app.py"]
+    B --> G["Alert builder<br/>alerts.py"]
+    H["Claude API<br/>(optional)"] -. "draft summary" .-> G
+    G --> I{"Guardrail:<br/>only flagged campaigns,<br/>only report numbers"}
+    I -- pass --> J["AI summary"]
+    I -- fail / no key --> K["Rule-based summary"]
+    J --> L["Email (HTML + Excel)<br/>Teams card<br/>Slack message"]
+    K --> L
+    M["GitHub Actions<br/>on push / on demand<br/>tests → alert → previews"] --> G
+```
+
+One calculation feeds everything. The dashboards and the alert show the figures Python calculated, so they can never disagree. The AI only words the summary: it never changes a number or a status, and code checks its answer before it is used.
 
 ## Example output
 
@@ -49,7 +72,7 @@ A stalled campaign: delivery was ahead of target, then almost stopped. Overall p
 
 ## Interactive dashboard
 
-**[campaign-pacing-monitor.lovable.app](https://campaign-pacing-monitor.lovable.app)**: a web dashboard with summary cards, a status overview, a filterable campaign table with pacing bars and daily sparklines, and a delivery chart for each campaign.
+**[campaign-pacing-monitor.lovable.app](https://campaign-pacing-monitor.lovable.app)**: a web dashboard with summary cards, a status overview, a filterable campaign table with pacing bars and daily sparklines, a delivery chart for each campaign, CSV/PDF/Excel export, and an [Alerts page](https://campaign-pacing-monitor.lovable.app/alerts) that shows the sample alert email and Teams card produced by the Python pipeline.
 
 ![Pacing dashboard](docs/lovable-dashboard.png)
 
@@ -80,6 +103,33 @@ Sample output: [email HTML](docs/sample-alert/email.html) · [Teams card JSON](d
 **Runs in GitHub Actions.** [`.github/workflows/pacing-alert.yml`](.github/workflows/pacing-alert.yml) runs the tests and builds the alert on every push to `main`, or on demand with *Run workflow*. Each run shows the summary on its run page and uploads the previews as a downloadable artifact. Sending happens only when *send* is ticked and the secrets exist. In a real team this would run on a morning schedule. This repo doesn't, because the data is synthetic and fixed, so every alert would be identical.
 
 This is a portfolio demo on synthetic data. It is not deployed at any company.
+
+## How this would run at an agency
+
+*This is a portfolio demo on synthetic data. It is not deployed anywhere. This section describes how the same design would fit a real ad ops team.*
+
+**Who uses it.** Ad operations and trafficking teams at a publisher, sales house or agency. Account managers see the alert too, because they are the ones who call the client about an under-delivering campaign.
+
+**The daily workflow.**
+
+1. **Early morning:** yesterday's delivery lands from the ad server. The pipeline runs on a schedule, recalculates pacing for every live campaign and sends the alert to the team's Teams channel and inbox.
+2. **Morning stand-up:** the team works down the alert, most urgent first. *At risk* means act today: raise priority or frequency caps, widen targeting, add inventory, or agree a make-good with sales. *Overpacing* means cap daily delivery before the budget runs out. *Underpacing* means watch it and check again tomorrow.
+3. **During the day:** traffickers open the dashboard for the detail on a campaign (delivery curve, projection, days left) before changing its setup in the ad server.
+4. **Next morning:** the new run shows whether yesterday's fixes worked.
+
+**What would change with real data.**
+
+| Here (demo) | In production |
+|---|---|
+| Seeded CSV files | Scheduled ingestion from the ad server's reporting API (for example Google Ad Manager or Xandr) |
+| Files in the repo | A data warehouse table (for example BigQuery or Snowflake), with the pacing logic as SQL or a dbt model |
+| Fixed report date | Runs daily on a schedule, plus a check that yesterday's data is complete before alerting |
+| Even-delivery target | The campaign's own delivery plan (front-loaded, day-parted, or with holidays excluded) |
+| Fixed thresholds | Thresholds per format or client, tuned on past campaigns |
+| Preview files only | Real recipients and channels, with each team's Teams channel and an owner per campaign |
+| Single run | Compare with yesterday, so the alert says what changed and stays quiet when nothing did |
+
+**Why it is worth it.** A stalled campaign can look only slightly behind in total delivery for days. The projection catches it while there is still time to recover delivery, instead of at the end of the flight when the only option is a make-good or a credit.
 
 ## Tech stack
 
