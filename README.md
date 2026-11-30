@@ -49,7 +49,7 @@ A stalled campaign: delivery was ahead of target, then almost stopped. Overall p
 
 ## Interactive dashboard
 
-**[campaign-pacing-monitor.lovable.app](https://campaign-pacing-monitor.lovable.app)**: a web dashboard with summary cards, a status overview, a filterable campaign table with pacing bars and daily sparklines, and a delivery chart for each campaign.
+**[campaign-pacing-monitor.lovable.app](https://campaign-pacing-monitor.lovable.app)**: a web dashboard with summary cards, a status overview, a filterable campaign table with pacing bars and daily sparklines, a delivery chart for each campaign, CSV/PDF/Excel export, and an [Alerts page](https://campaign-pacing-monitor.lovable.app/alerts) that shows the sample alert email and Teams card produced by the Python pipeline.
 
 ![Pacing dashboard](docs/lovable-dashboard.png)
 
