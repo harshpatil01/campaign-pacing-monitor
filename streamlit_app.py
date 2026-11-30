@@ -91,10 +91,10 @@ def inject_css() -> None:
 
 
 @st.cache_data
-def get_report() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load the synthetic data and run the monitor once; Streamlit caches the result."""
-    campaigns, delivery = load_data()
-    report = sort_by_urgency(compute_pacing(campaigns, delivery, config.AS_OF))
+def get_report(data_dir, as_of) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load the synthetic data and run the monitor once per report date; Streamlit caches the result."""
+    campaigns, delivery = load_data(data_dir)
+    report = sort_by_urgency(compute_pacing(campaigns, delivery, as_of))
     return report, delivery
 
 
@@ -132,13 +132,14 @@ def kpi(label: str, value: str, hint: str, edge: str) -> str:
 
 # --- Page ----------------------------------------------------------------------
 inject_css()
-report, delivery = get_report()
+DATA_DIR, AS_OF, IS_LIVE = config.active_dataset()  # simulated live data if present, else the fixed set
+report, delivery = get_report(DATA_DIR, AS_OF)
 counts = report["status"].value_counts()
 live = report[~report["status"].isin(["Not started", "Ended"])]
 
 st.markdown(
     f'<div class="pm-topbar"><b>Campaign Pacing Monitor</b>'
-    f'<span class="meta">Report date <b>{config.AS_OF:%d %b %Y}</b><span class="pm-badge">SYNTHETIC DATA</span></span></div>'
+    f'<span class="meta">Report date <b>{AS_OF:%d %b %Y}</b><span class="pm-badge">{"SIMULATED LIVE DATA" if IS_LIVE else "SYNTHETIC DATA"}</span></span></div>'
     '<div class="pm-title">Campaign delivery</div>'
     '<p class="pm-sub">Which campaigns will miss their booked impressions, and which are delivering too fast.</p>',
     unsafe_allow_html=True,
@@ -185,7 +186,7 @@ st.markdown(f'<div class="pm-strip">{segments}</div><div class="pm-legend">{lege
 
 # --- Campaign table --------------------------------------------------------------
 daily = {cid: g.sort_values("date")["impressions"].tolist()
-         for cid, g in delivery[delivery["date"] < pd.Timestamp(config.AS_OF)].groupby("campaign_id")}
+         for cid, g in delivery[delivery["date"] < pd.Timestamp(AS_OF)].groupby("campaign_id")}
 
 rows = []
 for r in view.itertuples():
@@ -210,7 +211,7 @@ st.markdown(f'<div class="pm-tablewrap"><table class="pm">{header}{body}</table>
 
 buffer = BytesIO()
 write_excel(report, buffer)
-st.download_button("Download Excel report", buffer.getvalue(), file_name=f"pacing_report_{config.AS_OF}.xlsx",
+st.download_button("Download Excel report", buffer.getvalue(), file_name=f"pacing_report_{AS_OF}.xlsx",
                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 # --- Delivery detail ---------------------------------------------------------------
@@ -222,7 +223,7 @@ row = report[report["campaign_id"] == labels[choice]].iloc[0]
 
 left, right = st.columns([3, 1])
 with left:
-    own = delivery[(delivery["campaign_id"] == row.campaign_id) & (delivery["date"] < pd.Timestamp(config.AS_OF))]
+    own = delivery[(delivery["campaign_id"] == row.campaign_id) & (delivery["date"] < pd.Timestamp(AS_OF))]
     own = own.sort_values("date").assign(value=lambda d: d["impressions"].cumsum(), series="Delivered")
     start, end = pd.Timestamp(row.start_date), pd.Timestamp(row.end_date)
     lines = [own[["date", "value", "series"]],
@@ -272,6 +273,6 @@ with st.expander("How the status is decided"):
 st.markdown(
     '<div class="pm-footer">Pacing logic in Python · '
     '<a href="https://github.com/harshpatil01/campaign-pacing-monitor">Source on GitHub</a> · '
-    'Fully synthetic data</div>',
+    f'{"Simulated live data, regenerated daily" if IS_LIVE else "Fully synthetic data"}</div>',
     unsafe_allow_html=True,
 )

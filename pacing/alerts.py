@@ -63,6 +63,7 @@ class Alert:
     """Everything the email and chat messages need, worked out once."""
 
     as_of: str
+    as_of_date: object
     total: int
     counts: dict
     flagged: pd.DataFrame
@@ -91,13 +92,14 @@ def load_settings(path: Path = CONFIG_PATH) -> dict:
 # ---------------------------------------------------------------- build
 
 
-def build_alert(report: pd.DataFrame, settings: dict) -> Alert:
+def build_alert(report: pd.DataFrame, settings: dict, as_of=config.AS_OF) -> Alert:
     statuses = settings["alert"]["statuses"]
     report = sort_by_urgency(report)
     flagged = report[report["status"].isin(statuses)].reset_index(drop=True)
     counts = report["status"].value_counts().to_dict()
     return Alert(
-        as_of=pd.Timestamp(config.AS_OF).strftime("%d %b %Y"),
+        as_of=pd.Timestamp(as_of).strftime("%d %b %Y"),
+        as_of_date=as_of,
         total=len(report),
         counts=counts,
         flagged=flagged,
@@ -357,7 +359,7 @@ def build_email(alert: Alert, sender: str, recipients: list[str], attach_excel: 
         write_excel(alert.report, buffer)
         msg.add_attachment(buffer.getvalue(), maintype="application",
                            subtype="vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                           filename=f"pacing_report_{config.AS_OF}.xlsx")
+                           filename=f"pacing_report_{alert.as_of_date}.xlsx")
     return msg
 
 
@@ -423,8 +425,11 @@ def main(argv: list[str] | None = None) -> list[str]:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     settings = load_settings()
-    campaigns, delivery = load_data()
-    alert = add_summary(build_alert(compute_pacing(campaigns, delivery, config.AS_OF), settings), settings)
+    data_dir, as_of, live = config.active_dataset()
+    campaigns, delivery = load_data(data_dir)
+    report = compute_pacing(campaigns, delivery, as_of)
+    alert = add_summary(build_alert(report, settings, as_of), settings)
+    log.info("Data: %s", "simulated live data (live/)" if live else "fixed reference data (data/)")
     log.info("%s (summary: %s)", alert.subject, alert.summary_source)
 
     write_previews(alert, args.out)

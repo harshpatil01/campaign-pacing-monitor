@@ -98,9 +98,9 @@ def write_excel(report: pd.DataFrame, path) -> None:
                 cell.fill = PatternFill("solid", start_color=colour)
 
 
-def build_chart(row: pd.Series, delivery: pd.DataFrame) -> plt.Figure:
+def build_chart(row: pd.Series, delivery: pd.DataFrame, as_of=config.AS_OF) -> plt.Figure:
     """Cumulative delivery vs the ideal even line, plus the projection to the end date."""
-    own = delivery[(delivery["campaign_id"] == row.campaign_id) & (delivery["date"] < pd.Timestamp(config.AS_OF))]
+    own = delivery[(delivery["campaign_id"] == row.campaign_id) & (delivery["date"] < pd.Timestamp(as_of))]
     own = own.sort_values("date")
     start, end = pd.Timestamp(row.start_date), pd.Timestamp(row.end_date)
 
@@ -123,15 +123,15 @@ def build_chart(row: pd.Series, delivery: pd.DataFrame) -> plt.Figure:
     return fig
 
 
-def plot_campaign(row: pd.Series, delivery: pd.DataFrame, path: Path) -> None:
+def plot_campaign(row: pd.Series, delivery: pd.DataFrame, path: Path, as_of=config.AS_OF) -> None:
     """Save the campaign chart as a PNG file."""
-    fig = build_chart(row, delivery)
+    fig = build_chart(row, delivery, as_of)
     fig.savefig(path)
     plt.close(fig)
 
 
-def print_summary(report: pd.DataFrame) -> None:
-    print(f"Pacing report as of {config.AS_OF} — {len(report)} campaigns")
+def print_summary(report: pd.DataFrame, as_of=config.AS_OF) -> None:
+    print(f"Pacing report as of {as_of} — {len(report)} campaigns")
     print(report["status"].value_counts().reindex(STATUS_ORDER).dropna().astype(int).rename_axis(None).to_string())
     flagged = report[report["status"].isin(FLAGGED)]
     if flagged.empty:
@@ -144,18 +144,19 @@ def print_summary(report: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    campaigns, delivery = load_data()
-    report = sort_by_urgency(compute_pacing(campaigns, delivery, config.AS_OF))
+    data_dir, as_of, _ = config.active_dataset()
+    campaigns, delivery = load_data(data_dir)
+    report = sort_by_urgency(compute_pacing(campaigns, delivery, as_of))
 
     charts_dir = OUTPUT_DIR / "charts"
     charts_dir.mkdir(parents=True, exist_ok=True)
-    excel_path = OUTPUT_DIR / f"pacing_report_{config.AS_OF}.xlsx"
+    excel_path = OUTPUT_DIR / f"pacing_report_{as_of}.xlsx"
 
     write_excel(report, excel_path)
     for _, row in report[report["status"].isin(FLAGGED)].iterrows():
-        plot_campaign(row, delivery, charts_dir / f"{row.campaign_id}.png")
+        plot_campaign(row, delivery, charts_dir / f"{row.campaign_id}.png", as_of)
 
-    print_summary(report)
+    print_summary(report, as_of)
     print(f"\nSaved {excel_path.relative_to(OUTPUT_DIR.parent)} and charts in output/charts/")
 
 
