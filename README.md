@@ -6,7 +6,7 @@ A Python tool that checks every morning whether ad campaigns are on track to del
 
 **▶ 2-minute demo video:** _coming soon_ <!-- Replace with: [Watch the 2-minute demo](VIDEO_LINK) -->
 
-**Context:** personal project · fully synthetic data · built with AI assistance (see [Authorship](#authorship)).
+**Context:** personal project · fully synthetic data, simulated live and refreshed daily ([how](#simulated-live-data)) · built with AI assistance (see [Authorship](#authorship)).
 
 ![Pacing report preview](docs/report-preview.png)
 
@@ -43,6 +43,7 @@ flowchart LR
     J --> L["Email (HTML + Excel)<br/>Teams card<br/>Slack message"]
     K --> L
     M["GitHub Actions<br/>on push / on demand<br/>tests → alert → previews"] --> G
+    N["Daily refresh 05:00 UTC<br/>simulate.py: new synthetic<br/>data for today"] --> A
 ```
 
 One calculation feeds everything. The dashboards and the alert show the figures Python calculated, so they can never disagree. The AI only words the summary: it never changes a number or a status, and code checks its answer before it is used.
@@ -50,7 +51,7 @@ One calculation feeds everything. The dashboards and the alert show the figures 
 ## Example output
 
 ```text
-Pacing report as of 2026-11-20 — 12 campaigns
+Pacing report as of 2026-11-20 — 12 campaigns   (fixed reference data)
 At risk        5
 Overpacing     1
 On track       4
@@ -96,11 +97,11 @@ An ad ops team doesn't want to open a dashboard to find out something is wrong. 
 
 ![Sample alert email](docs/sample-alert.png)
 
-Sample output: [email HTML](docs/sample-alert/email.html) · [Teams card JSON](docs/sample-alert/teams_card.json) · [Slack JSON](docs/sample-alert/slack_message.json) · [summary](docs/sample-alert/summary.md). The sample uses the rule-based summary.
+Latest alert preview, refreshed daily: [email HTML](docs/sample-alert/email.html) · [Teams card JSON](docs/sample-alert/teams_card.json) · [Slack JSON](docs/sample-alert/slack_message.json) · [summary](docs/sample-alert/summary.md). The screenshot above is from the 20 Nov reference data, and the previews use the rule-based summary unless an API key is set.
 
 **Safe by default.** It runs as a dry run and writes these previews to `output/alerts/` without sending anything. With `--send`, it delivers only to channels configured through environment variables (`SMTP_USER`, `SMTP_PASSWORD`, `ALERT_RECIPIENTS`, `TEAMS_WEBHOOK_URL`, `SLACK_WEBHOOK_URL`, `ANTHROPIC_API_KEY`). No secret or address is stored in the repo. Settings that aren't secret (which statuses alert, dashboard link, AI model) are in [`alerts.toml`](alerts.toml).
 
-**Runs in GitHub Actions.** [`.github/workflows/pacing-alert.yml`](.github/workflows/pacing-alert.yml) runs the tests and builds the alert on every push to `main`, or on demand with *Run workflow*. Each run shows the summary on its run page and uploads the previews as a downloadable artifact. Sending happens only when *send* is ticked and the secrets exist. In a real team this would run on a morning schedule. This repo doesn't, because the data is synthetic and fixed, so every alert would be identical.
+**Runs in GitHub Actions.** [`.github/workflows/pacing-alert.yml`](.github/workflows/pacing-alert.yml) runs the tests and builds the alert on every push to `main`, or on demand with *Run workflow*. Each run shows the summary on its run page and uploads the previews as a downloadable artifact. Sending happens only when *send* is ticked and the secrets exist. The [daily refresh](#simulated-live-data) also rebuilds the alert previews every morning, still without sending anything.
 
 This is a portfolio demo on synthetic data. It is not deployed at any company.
 
@@ -145,7 +146,17 @@ All advertisers, campaigns and numbers are made up by `pacing/generate_data.py`.
 | `data/daily_delivery.csv` | campaign per day | date, campaign_id, impressions, clicks, spend_eur |
 | `data/answer_key.csv` | campaign | campaign_id, pattern (used only to test the monitor) |
 
-The generator plants realistic delivery patterns: healthy campaigns, a slow start, two stalls, steady under-delivery and over-delivery, plus one finished and one not-yet-started campaign. Daily volume includes weekday/weekend variation and about ±10% random noise. The report date is fixed at 2026-11-20 so results are reproducible.
+The generator plants realistic delivery patterns: healthy campaigns, a slow start, two stalls, steady under-delivery and over-delivery, plus one finished and one not-yet-started campaign. Daily volume includes weekday/weekend variation and about ±10% random noise. The reference dataset in `data/` uses a fixed report date (2026-11-20) so the tests and the examples in this README are reproducible.
+
+### Simulated live data
+
+The dashboards don't stay frozen on one date. Every morning at 05:00 UTC, a GitHub Action ([`daily-refresh.yml`](.github/workflows/daily-refresh.yml)) runs `python -m pacing.simulate`. It:
+
+1. regenerates the synthetic campaigns for today's date into `live/`, with flights placed relative to today so there are always live campaigns and the same planted problems;
+2. rebuilds `web_data/pacing.json` (read by the Lovable dashboard) and the alert previews in `docs/sample-alert/`;
+3. commits the result to `main` as one bot commit per day. Streamlit picks it up automatically.
+
+The random seed comes from the date, so any given day is reproducible, while the day-to-day noise changes. The tests always use the fixed reference data, and nothing is emailed or posted. It is still entirely synthetic: "live" here means the dates move, not that the data is real. On some days, normal noise pushes a healthy campaign with a short flight into *Underpacing*, much as real delivery wobbles.
 
 ## How to run
 
@@ -157,8 +168,9 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python -m pacing.generate_data   # optional: regenerates the CSVs in data/
-python -m pacing.report          # writes output/pacing_report_2026-11-20.xlsx and output/charts/
+python -m pacing.report          # writes output/pacing_report_<date>.xlsx and output/charts/
 python -m pacing.export          # writes web_data/pacing.json for web dashboards
+python -m pacing.simulate        # simulated live data for today: live/, pacing.json, alert previews
 python -m pacing.alerts          # dry run: writes the alert email and Teams/Slack previews to output/alerts/
 pytest                           # runs the tests
 streamlit run streamlit_app.py   # opens the interactive demo in your browser
@@ -168,7 +180,8 @@ streamlit run streamlit_app.py   # opens the interactive demo in your browser
 
 ```text
 campaign-pacing-monitor/
-├── data/                  synthetic input CSVs + answer key
+├── data/                  fixed reference CSVs + answer key (used by the tests)
+├── live/                  simulated live data for today (refreshed daily by a bot)
 ├── docs/                  images used in this README
 ├── pacing/
 │   ├── config.py          report date and status thresholds
@@ -176,10 +189,11 @@ campaign-pacing-monitor/
 │   ├── pacing.py          pacing maths and status rules
 │   ├── report.py          Excel report, charts, console summary
 │   ├── export.py          JSON export for web dashboards
-│   └── alerts.py          alert email, Teams/Slack cards, AI summary with checks
+│   ├── alerts.py          alert email, Teams/Slack cards, AI summary with checks
+│   └── simulate.py        daily simulated live data for today's date
 ├── web_data/              pacing.json (exported results for web front ends)
 ├── tests/                 pytest tests
-├── .github/workflows/     pacing-alert.yml (tests + alert preview on push / on demand)
+├── .github/workflows/     pacing-alert.yml (alert preview on push / on demand), daily-refresh.yml (05:00 UTC)
 ├── alerts.toml            alert settings (no secrets)
 ├── streamlit_app.py       interactive web demo
 └── requirements.txt

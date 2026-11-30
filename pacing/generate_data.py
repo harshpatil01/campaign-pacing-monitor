@@ -3,7 +3,12 @@
 Everything here is made up: advertisers, campaigns and numbers. The random
 generator is seeded, so running the script twice gives identical files.
 
-Outputs (written to data/):
+Campaign flights are placed relative to the report date, so the same planted
+problems can be generated for any date. data/ holds the fixed reference set
+(2026-11-20, seed 42). pacing/simulate.py uses generate() to build a fresh set
+for today's date every day (seed derived from the date).
+
+Outputs (written to data/ by default):
     campaigns.csv       one row per booked campaign
     daily_delivery.csv  one row per campaign per day it ran
     answer_key.csv      which delivery pattern each campaign was given,
@@ -13,11 +18,13 @@ Run from the repo root:
     python -m pacing.generate_data
 """
 
-from datetime import timedelta
+from datetime import date, timedelta
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
-from pacing.config import AS_OF, DATA_DIR  # report date; data runs up to the day before
+from pacing.config import AS_OF, DATA_DIR  # reference report date; data runs up to the day before
 
 SEED = 42
 
@@ -32,7 +39,7 @@ FORMATS = {
 
 # Each campaign gets one delivery pattern. "normal" is the healthy case; the
 # others are the problems a pacing monitor exists to catch.
-#   (name, advertiser, format, start offset from AS_OF, flight days, booked imps, pattern)
+#   (advertiser, format, start offset from the report date, flight days, booked imps, pattern)
 CAMPAIGNS = [
     ("Harbor Bikes", "Display", -20, 30, 3_000_000, "normal"),
     ("Alder & Finch Coffee", "Video", -10, 28, 800_000, "normal"),
@@ -76,16 +83,17 @@ def pattern_factor(pattern: str, day_index: int, days_before_as_of: int) -> floa
     raise ValueError(f"Unknown pattern: {pattern}")
 
 
-def make_campaigns() -> pd.DataFrame:
+def make_campaigns(as_of: date = AS_OF) -> pd.DataFrame:
+    quarter = f"{as_of.year}Q{(as_of.month - 1) // 3 + 1}"
     rows = []
     for i, (advertiser, fmt, start_offset, days, booked, pattern) in enumerate(CAMPAIGNS, start=1):
-        start = AS_OF + timedelta(days=start_offset)
+        start = as_of + timedelta(days=start_offset)
         end = start + timedelta(days=days - 1)  # inclusive end date
         cpm = FORMATS[fmt]["cpm"]
         rows.append(
             {
                 "campaign_id": f"C{i:03d}",
-                "campaign_name": f"2026Q4_{advertiser.replace(' & ', '').replace(' ', '')}_{fmt}",
+                "campaign_name": f"{quarter}_{advertiser.replace(' & ', '').replace(' ', '')}_{fmt}",
                 "advertiser": advertiser,
                 "format": fmt,
                 "start_date": start,
@@ -98,9 +106,9 @@ def make_campaigns() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def make_delivery(campaigns: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+def make_delivery(campaigns: pd.DataFrame, rng: np.random.Generator, as_of: date = AS_OF) -> pd.DataFrame:
     rows = []
-    last_data_day = AS_OF - timedelta(days=1)
+    last_data_day = as_of - timedelta(days=1)
 
     for c in campaigns.itertuples():
         flight_days = (c.end_date - c.start_date).days + 1
@@ -110,7 +118,7 @@ def make_delivery(campaigns: pd.DataFrame, rng: np.random.Generator) -> pd.DataF
         day = c.start_date
         while day <= min(c.end_date, last_data_day):
             day_index = (day - c.start_date).days
-            factor = pattern_factor(c.pattern, day_index, (AS_OF - day).days)
+            factor = pattern_factor(c.pattern, day_index, (as_of - day).days)
             factor *= WEEKEND_FACTOR if day.weekday() >= 5 else WEEKDAY_FACTOR  # 5, 6 = Sat, Sun
 
             # Random day-to-day noise of roughly +/-10%.
@@ -133,17 +141,22 @@ def make_delivery(campaigns: pd.DataFrame, rng: np.random.Generator) -> pd.DataF
     return pd.DataFrame(rows)
 
 
-def main() -> None:
-    rng = np.random.default_rng(SEED)
-    campaigns = make_campaigns()
-    delivery = make_delivery(campaigns, rng)
+def generate(as_of: date = AS_OF, out_dir: Path = DATA_DIR, seed: int = SEED) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Write campaigns.csv, daily_delivery.csv and answer_key.csv for one report date."""
+    rng = np.random.default_rng(seed)
+    campaigns = make_campaigns(as_of)
+    delivery = make_delivery(campaigns, rng, as_of)
 
-    DATA_DIR.mkdir(exist_ok=True)
+    out_dir.mkdir(exist_ok=True)
     # The pattern column is the "answer", so keep it out of the input file.
-    campaigns.drop(columns="pattern").to_csv(DATA_DIR / "campaigns.csv", index=False)
-    campaigns[["campaign_id", "pattern"]].to_csv(DATA_DIR / "answer_key.csv", index=False)
-    delivery.to_csv(DATA_DIR / "daily_delivery.csv", index=False)
+    campaigns.drop(columns="pattern").to_csv(out_dir / "campaigns.csv", index=False)
+    campaigns[["campaign_id", "pattern"]].to_csv(out_dir / "answer_key.csv", index=False)
+    delivery.to_csv(out_dir / "daily_delivery.csv", index=False)
+    return campaigns, delivery
 
+
+def main() -> None:
+    campaigns, delivery = generate()
     print(f"Report date (as of): {AS_OF}")
     print(f"Wrote {len(campaigns)} campaigns and {len(delivery)} delivery rows to {DATA_DIR}")
 
