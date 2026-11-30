@@ -77,7 +77,7 @@ A stalled campaign: delivery was ahead of target, then almost stopped. Overall p
 
 ![Pacing dashboard](docs/lovable-dashboard.png)
 
-Pacing logic in Python; dashboard UI built with Lovable. The Python pipeline writes [`web_data/pacing.json`](web_data/pacing.json), and the dashboard reads that file straight from this repository when the page loads. It shows the statuses and figures exactly as Python calculated them and does not recalculate anything, so the two cannot disagree.
+Pacing logic in Python; dashboard UI built with Lovable. The Python pipeline writes [`web_data/pacing.json`](web_data/pacing.json), and the dashboard reads that file straight from this repository when the page loads. It shows the statuses and figures exactly as Python calculated them and does not recalculate anything, so the two cannot disagree. The dashboard's source code is in its own repository, [campaign-pacing-dashboard](https://github.com/harshpatil01/campaign-pacing-dashboard), which stays in sync with the Lovable editor.
 
 ### Streamlit version
 
@@ -134,7 +134,7 @@ This is a portfolio demo on synthetic data. It is not deployed at any company.
 
 ## Tech stack
 
-Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest, GitHub Actions, Anthropic API (optional, for the alert summary). Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts).
+Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest, GitHub Actions, Anthropic API (optional, for the alert summary). Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts), code in [campaign-pacing-dashboard](https://github.com/harshpatil01/campaign-pacing-dashboard).
 
 ## Data
 
