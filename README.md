@@ -75,6 +75,8 @@ A stalled campaign: delivery was ahead of target, then almost stopped. Overall p
 
 **[campaign-pacing-monitor.lovable.app](https://campaign-pacing-monitor.lovable.app)**: a web dashboard with summary cards, a status overview, a filterable campaign table with pacing bars and daily sparklines, a delivery chart for each campaign, CSV/PDF/Excel export, and an [Alerts page](https://campaign-pacing-monitor.lovable.app/alerts) that shows the sample alert email and Teams card produced by the Python pipeline.
 
+**Ops Copilot.** An "Ask Copilot" drawer answers questions like "Generate morning action plan" about today's data. It runs on the [Lovable AI Gateway](https://docs.lovable.dev) through one stateless server function, with no database, sign-in or stored questions. Code checks every answer before it is shown: campaigns must exist in the data and every percentage must match a figure Python calculated. If a check fails, or the AI is unavailable, the Copilot shows a rule-based summary built from the data instead. Visitors get 5 questions per browser session.
+
 ![Pacing dashboard](docs/lovable-dashboard.png)
 
 Pacing logic in Python; dashboard UI built with Lovable. The Python pipeline writes [`web_data/pacing.json`](web_data/pacing.json), and the dashboard reads that file straight from this repository when the page loads. It shows the statuses and figures exactly as Python calculated them and does not recalculate anything, so the two cannot disagree. The dashboard's source code is in its own repository, [campaign-pacing-dashboard](https://github.com/harshpatil01/campaign-pacing-dashboard), which stays in sync with the Lovable editor.
@@ -134,7 +136,7 @@ This is a portfolio demo on synthetic data. It is not deployed at any company.
 
 ## Tech stack
 
-Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest, GitHub Actions, Anthropic API (optional, for the alert summary). Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts), code in [campaign-pacing-dashboard](https://github.com/harshpatil01/campaign-pacing-dashboard).
+Python 3.11+, pandas, NumPy, matplotlib, openpyxl, Streamlit, pytest, GitHub Actions, Anthropic API (optional, for the alert summary). Web dashboard: built with Lovable (React, TypeScript, Tailwind, Recharts; Copilot via Lovable AI Gateway), code in [campaign-pacing-dashboard](https://github.com/harshpatil01/campaign-pacing-dashboard).
 
 ## Data
 
