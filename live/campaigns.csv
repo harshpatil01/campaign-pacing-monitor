@@ -1,13 +1,13 @@
 campaign_id,campaign_name,advertiser,format,start_date,end_date,booked_impressions,budget_eur
-C001,2026Q4_HarborBikes_Display,Harbor Bikes,Display,2026-11-16,2026-12-15,3000000,13500.0
-C002,2026Q4_AlderFinchCoffee_Video,Alder & Finch Coffee,Video,2026-11-26,2026-12-23,800000,11200.0
-C003,2026Q4_KestrelInsurance_Native,Kestrel Insurance,Native,2026-11-11,2026-12-15,1500000,10500.0
-C004,2026Q4_MossLaneFurniture_Display,Moss Lane Furniture,Display,2026-11-22,2026-12-12,2000000,9000.0
-C005,2026Q4_BrightwaterTelecom_CTV,Brightwater Telecom,CTV,2026-11-18,2026-12-17,600000,13200.0
-C006,2026Q4_PebblePetFood_Display,Pebble Pet Food,Display,2026-11-27,2026-12-26,2500000,11250.0
-C007,2026Q4_VelaTravel_Video,Vela Travel,Video,2026-11-24,2026-12-13,900000,12600.0
-C008,2026Q4_JuniperBank_Native,Juniper Bank,Native,2026-11-08,2026-12-08,1200000,8400.0
-C009,2026Q4_QuarrySportswear_Display,Quarry Sportswear,Display,2026-10-27,2026-11-25,1800000,8100.0
-C010,2026Q4_LumenEnergy_CTV,Lumen Energy,CTV,2026-12-09,2026-12-29,500000,11000.0
-C011,2026Q4_OrchardGrocers_Display,Orchard Grocers,Display,2026-12-01,2026-12-14,1000000,4500.0
-C012,2026Q4_TidewellWater_Video,Tidewell Water,Video,2026-11-15,2026-12-12,700000,9800.0
+C001,2026Q4_HarborBikes_Display,Harbor Bikes,Display,2026-11-17,2026-12-16,3000000,13500.0
+C002,2026Q4_AlderFinchCoffee_Video,Alder & Finch Coffee,Video,2026-11-27,2026-12-24,800000,11200.0
+C003,2026Q4_KestrelInsurance_Native,Kestrel Insurance,Native,2026-11-12,2026-12-16,1500000,10500.0
+C004,2026Q4_MossLaneFurniture_Display,Moss Lane Furniture,Display,2026-11-23,2026-12-13,2000000,9000.0
+C005,2026Q4_BrightwaterTelecom_CTV,Brightwater Telecom,CTV,2026-11-19,2026-12-18,600000,13200.0
+C006,2026Q4_PebblePetFood_Display,Pebble Pet Food,Display,2026-11-28,2026-12-27,2500000,11250.0
+C007,2026Q4_VelaTravel_Video,Vela Travel,Video,2026-11-25,2026-12-14,900000,12600.0
+C008,2026Q4_JuniperBank_Native,Juniper Bank,Native,2026-11-09,2026-12-09,1200000,8400.0
+C009,2026Q4_QuarrySportswear_Display,Quarry Sportswear,Display,2026-10-28,2026-11-26,1800000,8100.0
+C010,2026Q4_LumenEnergy_CTV,Lumen Energy,CTV,2026-12-10,2026-12-30,500000,11000.0
+C011,2026Q4_OrchardGrocers_Display,Orchard Grocers,Display,2026-12-02,2026-12-15,1000000,4500.0
+C012,2026Q4_TidewellWater_Video,Tidewell Water,Video,2026-11-16,2026-12-13,700000,9800.0
