@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "simulated_live": true,
   "note": "Simulated live data: fully synthetic, regenerated every day for today's date by pacing/simulate.py.",
   "thresholds": {
@@ -10,11 +10,10 @@
   },
   "summary": {
     "campaigns": 12,
-    "need_attention": 7,
+    "need_attention": 6,
     "by_status": {
       "At risk": 5,
-      "On track": 3,
-      "Underpacing": 1,
+      "On track": 4,
       "Overpacing": 1,
       "Not started": 1,
       "Ended": 1
@@ -26,18 +25,18 @@
       "campaign_name": "2026Q4_BrightwaterTelecom_CTV",
       "advertiser": "Brightwater Telecom",
       "format": "CTV",
-      "start_date": "2026-11-20",
-      "end_date": "2026-12-19",
+      "start_date": "2026-11-21",
+      "end_date": "2026-12-20",
       "booked_impressions": 600000,
       "flight_days": 30,
       "days_elapsed": 18,
       "days_remaining": 12,
-      "delivered": 241620,
+      "delivered": 255742,
       "expected_to_date": 360000,
-      "pacing_pct": 0.6712,
-      "run_rate": 4256,
-      "projected_total": 292690,
-      "projected_pct": 0.4878,
+      "pacing_pct": 0.7104,
+      "run_rate": 4245,
+      "projected_total": 306687,
+      "projected_pct": 0.5111,
       "status": "At risk"
     },
     {
@@ -45,37 +44,18 @@
       "campaign_name": "2026Q4_TidewellWater_Video",
       "advertiser": "Tidewell Water",
       "format": "Video",
-      "start_date": "2026-11-17",
-      "end_date": "2026-12-14",
+      "start_date": "2026-11-18",
+      "end_date": "2026-12-15",
       "booked_impressions": 700000,
       "flight_days": 28,
       "days_elapsed": 21,
       "days_remaining": 7,
-      "delivered": 386728,
+      "delivered": 408901,
       "expected_to_date": 525000,
-      "pacing_pct": 0.7366,
-      "run_rate": 5380,
-      "projected_total": 424387,
-      "projected_pct": 0.6063,
-      "status": "At risk"
-    },
-    {
-      "campaign_id": "C006",
-      "campaign_name": "2026Q4_PebblePetFood_Display",
-      "advertiser": "Pebble Pet Food",
-      "format": "Display",
-      "start_date": "2026-11-29",
-      "end_date": "2026-12-28",
-      "booked_impressions": 2500000,
-      "flight_days": 30,
-      "days_elapsed": 9,
-      "days_remaining": 21,
-      "delivered": 516550,
-      "expected_to_date": 750000,
-      "pacing_pct": 0.6887,
-      "run_rate": 56051,
-      "projected_total": 1693615,
-      "projected_pct": 0.6774,
+      "pacing_pct": 0.7789,
+      "run_rate": 5835,
+      "projected_total": 449746,
+      "projected_pct": 0.6425,
       "status": "At risk"
     },
     {
@@ -83,18 +63,37 @@
       "campaign_name": "2026Q4_JuniperBank_Native",
       "advertiser": "Juniper Bank",
       "format": "Native",
-      "start_date": "2026-11-10",
-      "end_date": "2026-12-10",
+      "start_date": "2026-11-11",
+      "end_date": "2026-12-11",
       "booked_impressions": 1200000,
       "flight_days": 31,
       "days_elapsed": 28,
       "days_remaining": 3,
-      "delivered": 780075,
+      "delivered": 772806,
       "expected_to_date": 1083871,
-      "pacing_pct": 0.7197,
-      "run_rate": 28101,
-      "projected_total": 864378,
-      "projected_pct": 0.7203,
+      "pacing_pct": 0.713,
+      "run_rate": 26832,
+      "projected_total": 853301,
+      "projected_pct": 0.7111,
+      "status": "At risk"
+    },
+    {
+      "campaign_id": "C006",
+      "campaign_name": "2026Q4_PebblePetFood_Display",
+      "advertiser": "Pebble Pet Food",
+      "format": "Display",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-29",
+      "booked_impressions": 2500000,
+      "flight_days": 30,
+      "days_elapsed": 9,
+      "days_remaining": 21,
+      "delivered": 563595,
+      "expected_to_date": 750000,
+      "pacing_pct": 0.7515,
+      "run_rate": 59916,
+      "projected_total": 1821822,
+      "projected_pct": 0.7287,
       "status": "At risk"
     },
     {
@@ -102,75 +101,75 @@
       "campaign_name": "2026Q4_MossLaneFurniture_Display",
       "advertiser": "Moss Lane Furniture",
       "format": "Display",
-      "start_date": "2026-11-24",
-      "end_date": "2026-12-14",
+      "start_date": "2026-11-25",
+      "end_date": "2026-12-15",
       "booked_impressions": 2000000,
       "flight_days": 21,
       "days_elapsed": 14,
       "days_remaining": 7,
-      "delivered": 937430,
+      "delivered": 952840,
       "expected_to_date": 1333333,
-      "pacing_pct": 0.7031,
-      "run_rate": 87338,
-      "projected_total": 1548799,
-      "projected_pct": 0.7744,
+      "pacing_pct": 0.7146,
+      "run_rate": 88356,
+      "projected_total": 1571332,
+      "projected_pct": 0.7857,
       "status": "At risk"
-    },
-    {
-      "campaign_id": "C003",
-      "campaign_name": "2026Q4_KestrelInsurance_Native",
-      "advertiser": "Kestrel Insurance",
-      "format": "Native",
-      "start_date": "2026-11-13",
-      "end_date": "2026-12-17",
-      "booked_impressions": 1500000,
-      "flight_days": 35,
-      "days_elapsed": 25,
-      "days_remaining": 10,
-      "delivered": 1015424,
-      "expected_to_date": 1071429,
-      "pacing_pct": 0.9477,
-      "run_rate": 40989,
-      "projected_total": 1425313,
-      "projected_pct": 0.9502,
-      "status": "Underpacing"
     },
     {
       "campaign_id": "C007",
       "campaign_name": "2026Q4_VelaTravel_Video",
       "advertiser": "Vela Travel",
       "format": "Video",
-      "start_date": "2026-11-26",
-      "end_date": "2026-12-15",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-16",
       "booked_impressions": 900000,
       "flight_days": 20,
       "days_elapsed": 12,
       "days_remaining": 8,
-      "delivered": 682983,
+      "delivered": 697608,
       "expected_to_date": 540000,
-      "pacing_pct": 1.2648,
-      "run_rate": 56026,
-      "projected_total": 1131192,
-      "projected_pct": 1.2569,
+      "pacing_pct": 1.2919,
+      "run_rate": 58287,
+      "projected_total": 1163901,
+      "projected_pct": 1.2932,
       "status": "Overpacing"
+    },
+    {
+      "campaign_id": "C002",
+      "campaign_name": "2026Q4_AlderFinchCoffee_Video",
+      "advertiser": "Alder & Finch Coffee",
+      "format": "Video",
+      "start_date": "2026-11-29",
+      "end_date": "2026-12-26",
+      "booked_impressions": 800000,
+      "flight_days": 28,
+      "days_elapsed": 10,
+      "days_remaining": 18,
+      "delivered": 277096,
+      "expected_to_date": 285714,
+      "pacing_pct": 0.9698,
+      "run_rate": 27197,
+      "projected_total": 766645,
+      "projected_pct": 0.9583,
+      "status": "On track"
     },
     {
       "campaign_id": "C011",
       "campaign_name": "2026Q4_OrchardGrocers_Display",
       "advertiser": "Orchard Grocers",
       "format": "Display",
-      "start_date": "2026-12-03",
-      "end_date": "2026-12-16",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-17",
       "booked_impressions": 1000000,
       "flight_days": 14,
       "days_elapsed": 5,
       "days_remaining": 9,
-      "delivered": 352998,
+      "delivered": 349236,
       "expected_to_date": 357143,
-      "pacing_pct": 0.9884,
-      "run_rate": 70600,
-      "projected_total": 988394,
-      "projected_pct": 0.9884,
+      "pacing_pct": 0.9779,
+      "run_rate": 69847,
+      "projected_total": 977861,
+      "projected_pct": 0.9779,
       "status": "On track"
     },
     {
@@ -178,37 +177,37 @@
       "campaign_name": "2026Q4_HarborBikes_Display",
       "advertiser": "Harbor Bikes",
       "format": "Display",
-      "start_date": "2026-11-18",
-      "end_date": "2026-12-17",
+      "start_date": "2026-11-19",
+      "end_date": "2026-12-18",
       "booked_impressions": 3000000,
       "flight_days": 30,
       "days_elapsed": 20,
       "days_remaining": 10,
-      "delivered": 1976838,
+      "delivered": 2009540,
       "expected_to_date": 2000000,
-      "pacing_pct": 0.9884,
-      "run_rate": 102534,
-      "projected_total": 3002179,
-      "projected_pct": 1.0007,
+      "pacing_pct": 1.0048,
+      "run_rate": 98822,
+      "projected_total": 2997764,
+      "projected_pct": 0.9993,
       "status": "On track"
     },
     {
-      "campaign_id": "C002",
-      "campaign_name": "2026Q4_AlderFinchCoffee_Video",
-      "advertiser": "Alder & Finch Coffee",
-      "format": "Video",
-      "start_date": "2026-11-28",
-      "end_date": "2026-12-25",
-      "booked_impressions": 800000,
-      "flight_days": 28,
-      "days_elapsed": 10,
-      "days_remaining": 18,
-      "delivered": 289058,
-      "expected_to_date": 285714,
-      "pacing_pct": 1.0117,
-      "run_rate": 29893,
-      "projected_total": 827132,
-      "projected_pct": 1.0339,
+      "campaign_id": "C003",
+      "campaign_name": "2026Q4_KestrelInsurance_Native",
+      "advertiser": "Kestrel Insurance",
+      "format": "Native",
+      "start_date": "2026-11-14",
+      "end_date": "2026-12-18",
+      "booked_impressions": 1500000,
+      "flight_days": 35,
+      "days_elapsed": 25,
+      "days_remaining": 10,
+      "delivered": 1072781,
+      "expected_to_date": 1071429,
+      "pacing_pct": 1.0013,
+      "run_rate": 43150,
+      "projected_total": 1504285,
+      "projected_pct": 1.0029,
       "status": "On track"
     },
     {
@@ -216,8 +215,8 @@
       "campaign_name": "2026Q4_LumenEnergy_CTV",
       "advertiser": "Lumen Energy",
       "format": "CTV",
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-31",
+      "start_date": "2026-12-12",
+      "end_date": "2027-01-01",
       "booked_impressions": 500000,
       "flight_days": 21,
       "days_elapsed": 0,
@@ -235,1002 +234,1002 @@
       "campaign_name": "2026Q4_QuarrySportswear_Display",
       "advertiser": "Quarry Sportswear",
       "format": "Display",
-      "start_date": "2026-10-29",
-      "end_date": "2026-11-27",
+      "start_date": "2026-10-30",
+      "end_date": "2026-11-28",
       "booked_impressions": 1800000,
       "flight_days": 30,
       "days_elapsed": 30,
       "days_remaining": 0,
-      "delivered": 1772020,
+      "delivered": 1775598,
       "expected_to_date": 1800000,
-      "pacing_pct": 0.9845,
+      "pacing_pct": 0.9864,
       "run_rate": 0,
-      "projected_total": 1772020,
-      "projected_pct": 0.9845,
+      "projected_total": 1775598,
+      "projected_pct": 0.9864,
       "status": "Ended"
     }
   ],
   "daily": {
     "C001": [
       {
-        "date": "2026-11-18",
-        "impressions": 113164,
-        "cumulative": 113164
-      },
-      {
         "date": "2026-11-19",
-        "impressions": 102186,
-        "cumulative": 215350
+        "impressions": 84695,
+        "cumulative": 84695
       },
       {
         "date": "2026-11-20",
-        "impressions": 112146,
-        "cumulative": 327496
+        "impressions": 118779,
+        "cumulative": 203474
       },
       {
         "date": "2026-11-21",
-        "impressions": 85107,
-        "cumulative": 412603
+        "impressions": 72365,
+        "cumulative": 275839
       },
       {
         "date": "2026-11-22",
-        "impressions": 71825,
-        "cumulative": 484428
+        "impressions": 83036,
+        "cumulative": 358875
       },
       {
         "date": "2026-11-23",
-        "impressions": 106827,
-        "cumulative": 591255
+        "impressions": 105001,
+        "cumulative": 463876
       },
       {
         "date": "2026-11-24",
-        "impressions": 97017,
-        "cumulative": 688272
+        "impressions": 107184,
+        "cumulative": 571060
       },
       {
         "date": "2026-11-25",
-        "impressions": 91472,
-        "cumulative": 779744
+        "impressions": 113473,
+        "cumulative": 684533
       },
       {
         "date": "2026-11-26",
-        "impressions": 102404,
-        "cumulative": 882148
+        "impressions": 125156,
+        "cumulative": 809689
       },
       {
         "date": "2026-11-27",
-        "impressions": 111840,
-        "cumulative": 993988
+        "impressions": 98408,
+        "cumulative": 908097
       },
       {
         "date": "2026-11-28",
-        "impressions": 74096,
-        "cumulative": 1068084
+        "impressions": 85638,
+        "cumulative": 993735
       },
       {
         "date": "2026-11-29",
-        "impressions": 83867,
-        "cumulative": 1151951
+        "impressions": 87721,
+        "cumulative": 1081456
       },
       {
         "date": "2026-11-30",
-        "impressions": 107148,
-        "cumulative": 1259099
+        "impressions": 124772,
+        "cumulative": 1206228
       },
       {
         "date": "2026-12-01",
-        "impressions": 106439,
-        "cumulative": 1365538
+        "impressions": 111555,
+        "cumulative": 1317783
       },
       {
         "date": "2026-12-02",
-        "impressions": 108094,
-        "cumulative": 1473632
+        "impressions": 108987,
+        "cumulative": 1426770
       },
       {
         "date": "2026-12-03",
-        "impressions": 93120,
-        "cumulative": 1566752
+        "impressions": 90914,
+        "cumulative": 1517684
       },
       {
         "date": "2026-12-04",
-        "impressions": 134472,
-        "cumulative": 1701224
+        "impressions": 104675,
+        "cumulative": 1622359
       },
       {
         "date": "2026-12-05",
-        "impressions": 78029,
-        "cumulative": 1779253
+        "impressions": 87815,
+        "cumulative": 1710174
       },
       {
         "date": "2026-12-06",
-        "impressions": 89725,
-        "cumulative": 1868978
+        "impressions": 87873,
+        "cumulative": 1798047
       },
       {
         "date": "2026-12-07",
-        "impressions": 107860,
-        "cumulative": 1976838
+        "impressions": 103264,
+        "cumulative": 1901311
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 108229,
+        "cumulative": 2009540
       }
     ],
     "C002": [
       {
-        "date": "2026-11-28",
-        "impressions": 24007,
-        "cumulative": 24007
-      },
-      {
         "date": "2026-11-29",
-        "impressions": 25492,
-        "cumulative": 49499
+        "impressions": 24978,
+        "cumulative": 24978
       },
       {
         "date": "2026-11-30",
-        "impressions": 30308,
-        "cumulative": 79807
+        "impressions": 30758,
+        "cumulative": 55736
       },
       {
         "date": "2026-12-01",
-        "impressions": 32703,
-        "cumulative": 112510
+        "impressions": 30980,
+        "cumulative": 86716
       },
       {
         "date": "2026-12-02",
-        "impressions": 32234,
-        "cumulative": 144744
+        "impressions": 22879,
+        "cumulative": 109595
       },
       {
         "date": "2026-12-03",
-        "impressions": 33950,
-        "cumulative": 178694
+        "impressions": 25183,
+        "cumulative": 134778
       },
       {
         "date": "2026-12-04",
-        "impressions": 31119,
-        "cumulative": 209813
+        "impressions": 29904,
+        "cumulative": 164682
       },
       {
         "date": "2026-12-05",
-        "impressions": 27081,
-        "cumulative": 236894
+        "impressions": 22098,
+        "cumulative": 186780
       },
       {
         "date": "2026-12-06",
-        "impressions": 23413,
-        "cumulative": 260307
+        "impressions": 26649,
+        "cumulative": 213429
       },
       {
         "date": "2026-12-07",
-        "impressions": 28751,
-        "cumulative": 289058
+        "impressions": 33063,
+        "cumulative": 246492
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 30604,
+        "cumulative": 277096
       }
     ],
     "C003": [
       {
-        "date": "2026-11-13",
-        "impressions": 48697,
-        "cumulative": 48697
-      },
-      {
         "date": "2026-11-14",
-        "impressions": 37105,
-        "cumulative": 85802
+        "impressions": 33297,
+        "cumulative": 33297
       },
       {
         "date": "2026-11-15",
-        "impressions": 32707,
-        "cumulative": 118509
+        "impressions": 40178,
+        "cumulative": 73475
       },
       {
         "date": "2026-11-16",
-        "impressions": 39096,
-        "cumulative": 157605
+        "impressions": 44151,
+        "cumulative": 117626
       },
       {
         "date": "2026-11-17",
-        "impressions": 43288,
-        "cumulative": 200893
+        "impressions": 51115,
+        "cumulative": 168741
       },
       {
         "date": "2026-11-18",
-        "impressions": 48281,
-        "cumulative": 249174
+        "impressions": 38170,
+        "cumulative": 206911
       },
       {
         "date": "2026-11-19",
-        "impressions": 36303,
-        "cumulative": 285477
+        "impressions": 45792,
+        "cumulative": 252703
       },
       {
         "date": "2026-11-20",
-        "impressions": 35384,
-        "cumulative": 320861
+        "impressions": 46525,
+        "cumulative": 299228
       },
       {
         "date": "2026-11-21",
-        "impressions": 31141,
-        "cumulative": 352002
+        "impressions": 39297,
+        "cumulative": 338525
       },
       {
         "date": "2026-11-22",
-        "impressions": 37360,
-        "cumulative": 389362
+        "impressions": 32698,
+        "cumulative": 371223
       },
       {
         "date": "2026-11-23",
-        "impressions": 46310,
-        "cumulative": 435672
+        "impressions": 44163,
+        "cumulative": 415386
       },
       {
         "date": "2026-11-24",
-        "impressions": 42172,
-        "cumulative": 477844
+        "impressions": 49427,
+        "cumulative": 464813
       },
       {
         "date": "2026-11-25",
-        "impressions": 42423,
-        "cumulative": 520267
+        "impressions": 45470,
+        "cumulative": 510283
       },
       {
         "date": "2026-11-26",
-        "impressions": 43913,
-        "cumulative": 564180
+        "impressions": 42072,
+        "cumulative": 552355
       },
       {
         "date": "2026-11-27",
-        "impressions": 45562,
-        "cumulative": 609742
+        "impressions": 44544,
+        "cumulative": 596899
       },
       {
         "date": "2026-11-28",
-        "impressions": 42524,
-        "cumulative": 652266
+        "impressions": 35656,
+        "cumulative": 632555
       },
       {
         "date": "2026-11-29",
-        "impressions": 31549,
-        "cumulative": 683815
+        "impressions": 41645,
+        "cumulative": 674200
       },
       {
         "date": "2026-11-30",
-        "impressions": 44687,
-        "cumulative": 728502
+        "impressions": 50296,
+        "cumulative": 724496
       },
       {
         "date": "2026-12-01",
-        "impressions": 52317,
-        "cumulative": 780819
+        "impressions": 46232,
+        "cumulative": 770728
       },
       {
         "date": "2026-12-02",
-        "impressions": 45034,
-        "cumulative": 825853
+        "impressions": 46025,
+        "cumulative": 816753
       },
       {
         "date": "2026-12-03",
-        "impressions": 41314,
-        "cumulative": 867167
+        "impressions": 44645,
+        "cumulative": 861398
       },
       {
         "date": "2026-12-04",
-        "impressions": 50119,
-        "cumulative": 917286
+        "impressions": 46246,
+        "cumulative": 907644
       },
       {
         "date": "2026-12-05",
-        "impressions": 30796,
-        "cumulative": 948082
+        "impressions": 32048,
+        "cumulative": 939692
       },
       {
         "date": "2026-12-06",
-        "impressions": 28757,
-        "cumulative": 976839
+        "impressions": 34082,
+        "cumulative": 973774
       },
       {
         "date": "2026-12-07",
-        "impressions": 38585,
-        "cumulative": 1015424
+        "impressions": 52076,
+        "cumulative": 1025850
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 46931,
+        "cumulative": 1072781
       }
     ],
     "C004": [
       {
-        "date": "2026-11-24",
-        "impressions": 27864,
-        "cumulative": 27864
-      },
-      {
         "date": "2026-11-25",
-        "impressions": 29431,
-        "cumulative": 57295
+        "impressions": 30907,
+        "cumulative": 30907
       },
       {
         "date": "2026-11-26",
-        "impressions": 46885,
-        "cumulative": 104180
+        "impressions": 44063,
+        "cumulative": 74970
       },
       {
         "date": "2026-11-27",
-        "impressions": 57992,
-        "cumulative": 162172
+        "impressions": 45524,
+        "cumulative": 120494
       },
       {
         "date": "2026-11-28",
-        "impressions": 41331,
-        "cumulative": 203503
+        "impressions": 45123,
+        "cumulative": 165617
       },
       {
         "date": "2026-11-29",
-        "impressions": 49525,
-        "cumulative": 253028
+        "impressions": 43816,
+        "cumulative": 209433
       },
       {
         "date": "2026-11-30",
-        "impressions": 73033,
-        "cumulative": 326061
+        "impressions": 57308,
+        "cumulative": 266741
       },
       {
         "date": "2026-12-01",
-        "impressions": 79068,
-        "cumulative": 405129
+        "impressions": 67607,
+        "cumulative": 334348
       },
       {
         "date": "2026-12-02",
-        "impressions": 80540,
-        "cumulative": 485669
+        "impressions": 78705,
+        "cumulative": 413053
       },
       {
         "date": "2026-12-03",
-        "impressions": 95560,
-        "cumulative": 581229
+        "impressions": 77132,
+        "cumulative": 490185
       },
       {
         "date": "2026-12-04",
-        "impressions": 97443,
-        "cumulative": 678672
+        "impressions": 97854,
+        "cumulative": 588039
       },
       {
         "date": "2026-12-05",
-        "impressions": 84203,
-        "cumulative": 762875
+        "impressions": 81558,
+        "cumulative": 669597
       },
       {
         "date": "2026-12-06",
-        "impressions": 68454,
-        "cumulative": 831329
+        "impressions": 74908,
+        "cumulative": 744505
       },
       {
         "date": "2026-12-07",
-        "impressions": 106101,
-        "cumulative": 937430
+        "impressions": 107357,
+        "cumulative": 851862
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 100978,
+        "cumulative": 952840
       }
     ],
     "C005": [
       {
-        "date": "2026-11-20",
-        "impressions": 19747,
-        "cumulative": 19747
-      },
-      {
         "date": "2026-11-21",
-        "impressions": 12987,
-        "cumulative": 32734
+        "impressions": 17970,
+        "cumulative": 17970
       },
       {
         "date": "2026-11-22",
-        "impressions": 18531,
-        "cumulative": 51265
+        "impressions": 17111,
+        "cumulative": 35081
       },
       {
         "date": "2026-11-23",
-        "impressions": 18903,
-        "cumulative": 70168
+        "impressions": 20849,
+        "cumulative": 55930
       },
       {
         "date": "2026-11-24",
-        "impressions": 22300,
-        "cumulative": 92468
+        "impressions": 23289,
+        "cumulative": 79219
       },
       {
         "date": "2026-11-25",
-        "impressions": 20396,
-        "cumulative": 112864
+        "impressions": 21640,
+        "cumulative": 100859
       },
       {
         "date": "2026-11-26",
-        "impressions": 21013,
-        "cumulative": 133877
+        "impressions": 22920,
+        "cumulative": 123779
       },
       {
         "date": "2026-11-27",
-        "impressions": 20256,
-        "cumulative": 154133
+        "impressions": 23130,
+        "cumulative": 146909
       },
       {
         "date": "2026-11-28",
-        "impressions": 18319,
-        "cumulative": 172452
+        "impressions": 17646,
+        "cumulative": 164555
       },
       {
         "date": "2026-11-29",
-        "impressions": 15195,
-        "cumulative": 187647
+        "impressions": 19386,
+        "cumulative": 183941
       },
       {
         "date": "2026-11-30",
-        "impressions": 24182,
-        "cumulative": 211829
+        "impressions": 19688,
+        "cumulative": 203629
       },
       {
         "date": "2026-12-01",
-        "impressions": 20144,
-        "cumulative": 231973
+        "impressions": 22395,
+        "cumulative": 226024
       },
       {
         "date": "2026-12-02",
-        "impressions": 1665,
-        "cumulative": 233638
+        "impressions": 20772,
+        "cumulative": 246796
       },
       {
         "date": "2026-12-03",
-        "impressions": 1506,
-        "cumulative": 235144
+        "impressions": 1726,
+        "cumulative": 248522
       },
       {
         "date": "2026-12-04",
-        "impressions": 1620,
-        "cumulative": 236764
+        "impressions": 1586,
+        "cumulative": 250108
       },
       {
         "date": "2026-12-05",
-        "impressions": 1505,
-        "cumulative": 238269
+        "impressions": 1220,
+        "cumulative": 251328
       },
       {
         "date": "2026-12-06",
-        "impressions": 1407,
-        "cumulative": 239676
+        "impressions": 1358,
+        "cumulative": 252686
       },
       {
         "date": "2026-12-07",
-        "impressions": 1944,
-        "cumulative": 241620
+        "impressions": 1393,
+        "cumulative": 254079
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 1663,
+        "cumulative": 255742
       }
     ],
     "C006": [
       {
-        "date": "2026-11-29",
-        "impressions": 59819,
-        "cumulative": 59819
-      },
-      {
         "date": "2026-11-30",
-        "impressions": 64376,
-        "cumulative": 124195
+        "impressions": 69252,
+        "cumulative": 69252
       },
       {
         "date": "2026-12-01",
-        "impressions": 64817,
-        "cumulative": 189012
+        "impressions": 74934,
+        "cumulative": 144186
       },
       {
         "date": "2026-12-02",
-        "impressions": 64994,
-        "cumulative": 254006
+        "impressions": 54851,
+        "cumulative": 199037
       },
       {
         "date": "2026-12-03",
-        "impressions": 55674,
-        "cumulative": 309680
+        "impressions": 63731,
+        "cumulative": 262768
       },
       {
         "date": "2026-12-04",
-        "impressions": 53448,
-        "cumulative": 363128
+        "impressions": 56278,
+        "cumulative": 319046
       },
       {
         "date": "2026-12-05",
-        "impressions": 42951,
-        "cumulative": 406079
+        "impressions": 61094,
+        "cumulative": 380140
       },
       {
         "date": "2026-12-06",
-        "impressions": 48768,
-        "cumulative": 454847
+        "impressions": 56518,
+        "cumulative": 436658
       },
       {
         "date": "2026-12-07",
-        "impressions": 61703,
-        "cumulative": 516550
+        "impressions": 64354,
+        "cumulative": 501012
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 62583,
+        "cumulative": 563595
       }
     ],
     "C007": [
       {
-        "date": "2026-11-26",
-        "impressions": 55401,
-        "cumulative": 55401
-      },
-      {
         "date": "2026-11-27",
-        "impressions": 71856,
-        "cumulative": 127257
+        "impressions": 60995,
+        "cumulative": 60995
       },
       {
         "date": "2026-11-28",
-        "impressions": 53481,
-        "cumulative": 180738
+        "impressions": 54035,
+        "cumulative": 115030
       },
       {
         "date": "2026-11-29",
-        "impressions": 49134,
-        "cumulative": 229872
+        "impressions": 49985,
+        "cumulative": 165015
       },
       {
         "date": "2026-11-30",
-        "impressions": 60928,
-        "cumulative": 290800
+        "impressions": 66737,
+        "cumulative": 231752
       },
       {
         "date": "2026-12-01",
-        "impressions": 61263,
-        "cumulative": 352063
+        "impressions": 57850,
+        "cumulative": 289602
       },
       {
         "date": "2026-12-02",
-        "impressions": 45698,
-        "cumulative": 397761
+        "impressions": 56319,
+        "cumulative": 345921
       },
       {
         "date": "2026-12-03",
-        "impressions": 63635,
-        "cumulative": 461396
+        "impressions": 56700,
+        "cumulative": 402621
       },
       {
         "date": "2026-12-04",
-        "impressions": 62806,
-        "cumulative": 524202
+        "impressions": 51958,
+        "cumulative": 454579
       },
       {
         "date": "2026-12-05",
-        "impressions": 48088,
-        "cumulative": 572290
+        "impressions": 53338,
+        "cumulative": 507917
       },
       {
         "date": "2026-12-06",
-        "impressions": 47146,
-        "cumulative": 619436
+        "impressions": 50896,
+        "cumulative": 558813
       },
       {
         "date": "2026-12-07",
-        "impressions": 63547,
-        "cumulative": 682983
+        "impressions": 65953,
+        "cumulative": 624766
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 72842,
+        "cumulative": 697608
       }
     ],
     "C008": [
       {
-        "date": "2026-11-10",
-        "impressions": 29682,
-        "cumulative": 29682
-      },
-      {
         "date": "2026-11-11",
-        "impressions": 28645,
-        "cumulative": 58327
+        "impressions": 26678,
+        "cumulative": 26678
       },
       {
         "date": "2026-11-12",
-        "impressions": 31692,
-        "cumulative": 90019
+        "impressions": 26982,
+        "cumulative": 53660
       },
       {
         "date": "2026-11-13",
-        "impressions": 28991,
-        "cumulative": 119010
+        "impressions": 25607,
+        "cumulative": 79267
       },
       {
         "date": "2026-11-14",
-        "impressions": 19857,
-        "cumulative": 138867
+        "impressions": 20692,
+        "cumulative": 99959
       },
       {
         "date": "2026-11-15",
-        "impressions": 21802,
-        "cumulative": 160669
+        "impressions": 27353,
+        "cumulative": 127312
       },
       {
         "date": "2026-11-16",
-        "impressions": 26468,
-        "cumulative": 187137
+        "impressions": 27250,
+        "cumulative": 154562
       },
       {
         "date": "2026-11-17",
-        "impressions": 29020,
-        "cumulative": 216157
+        "impressions": 31950,
+        "cumulative": 186512
       },
       {
         "date": "2026-11-18",
-        "impressions": 30327,
-        "cumulative": 246484
+        "impressions": 31843,
+        "cumulative": 218355
       },
       {
         "date": "2026-11-19",
-        "impressions": 26880,
-        "cumulative": 273364
+        "impressions": 31348,
+        "cumulative": 249703
       },
       {
         "date": "2026-11-20",
-        "impressions": 28645,
-        "cumulative": 302009
+        "impressions": 28521,
+        "cumulative": 278224
       },
       {
         "date": "2026-11-21",
-        "impressions": 23595,
-        "cumulative": 325604
+        "impressions": 22552,
+        "cumulative": 300776
       },
       {
         "date": "2026-11-22",
-        "impressions": 28169,
-        "cumulative": 353773
+        "impressions": 22446,
+        "cumulative": 323222
       },
       {
         "date": "2026-11-23",
-        "impressions": 28752,
-        "cumulative": 382525
+        "impressions": 31145,
+        "cumulative": 354367
       },
       {
         "date": "2026-11-24",
-        "impressions": 29082,
-        "cumulative": 411607
+        "impressions": 31427,
+        "cumulative": 385794
       },
       {
         "date": "2026-11-25",
-        "impressions": 30357,
-        "cumulative": 441964
+        "impressions": 31076,
+        "cumulative": 416870
       },
       {
         "date": "2026-11-26",
-        "impressions": 28955,
-        "cumulative": 470919
+        "impressions": 30736,
+        "cumulative": 447606
       },
       {
         "date": "2026-11-27",
-        "impressions": 31192,
-        "cumulative": 502111
+        "impressions": 28115,
+        "cumulative": 475721
       },
       {
         "date": "2026-11-28",
-        "impressions": 24154,
-        "cumulative": 526265
+        "impressions": 25195,
+        "cumulative": 500916
       },
       {
         "date": "2026-11-29",
-        "impressions": 26216,
-        "cumulative": 552481
+        "impressions": 28416,
+        "cumulative": 529332
       },
       {
         "date": "2026-11-30",
-        "impressions": 30886,
-        "cumulative": 583367
+        "impressions": 28702,
+        "cumulative": 558034
       },
       {
         "date": "2026-12-01",
-        "impressions": 28444,
-        "cumulative": 611811
+        "impressions": 26951,
+        "cumulative": 584985
       },
       {
         "date": "2026-12-02",
-        "impressions": 31944,
-        "cumulative": 643755
+        "impressions": 28495,
+        "cumulative": 613480
       },
       {
         "date": "2026-12-03",
-        "impressions": 26738,
-        "cumulative": 670493
+        "impressions": 25676,
+        "cumulative": 639156
       },
       {
         "date": "2026-12-04",
-        "impressions": 35938,
-        "cumulative": 706431
+        "impressions": 30253,
+        "cumulative": 669409
       },
       {
         "date": "2026-12-05",
-        "impressions": 24772,
-        "cumulative": 731203
+        "impressions": 26266,
+        "cumulative": 695675
       },
       {
         "date": "2026-12-06",
-        "impressions": 23021,
-        "cumulative": 754224
+        "impressions": 22311,
+        "cumulative": 717986
       },
       {
         "date": "2026-12-07",
-        "impressions": 25851,
-        "cumulative": 780075
+        "impressions": 27419,
+        "cumulative": 745405
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 27401,
+        "cumulative": 772806
       }
     ],
     "C009": [
       {
-        "date": "2026-10-29",
-        "impressions": 70522,
-        "cumulative": 70522
-      },
-      {
         "date": "2026-10-30",
-        "impressions": 71069,
-        "cumulative": 141591
+        "impressions": 61016,
+        "cumulative": 61016
       },
       {
         "date": "2026-10-31",
-        "impressions": 53320,
-        "cumulative": 194911
+        "impressions": 52766,
+        "cumulative": 113782
       },
       {
         "date": "2026-11-01",
-        "impressions": 47196,
-        "cumulative": 242107
+        "impressions": 55376,
+        "cumulative": 169158
       },
       {
         "date": "2026-11-02",
-        "impressions": 60094,
-        "cumulative": 302201
+        "impressions": 63835,
+        "cumulative": 232993
       },
       {
         "date": "2026-11-03",
-        "impressions": 57690,
-        "cumulative": 359891
+        "impressions": 68345,
+        "cumulative": 301338
       },
       {
         "date": "2026-11-04",
-        "impressions": 63846,
-        "cumulative": 423737
+        "impressions": 56042,
+        "cumulative": 357380
       },
       {
         "date": "2026-11-05",
-        "impressions": 58656,
-        "cumulative": 482393
+        "impressions": 68156,
+        "cumulative": 425536
       },
       {
         "date": "2026-11-06",
-        "impressions": 61266,
-        "cumulative": 543659
+        "impressions": 64689,
+        "cumulative": 490225
       },
       {
         "date": "2026-11-07",
-        "impressions": 49874,
-        "cumulative": 593533
+        "impressions": 52203,
+        "cumulative": 542428
       },
       {
         "date": "2026-11-08",
-        "impressions": 51060,
-        "cumulative": 644593
+        "impressions": 49099,
+        "cumulative": 591527
       },
       {
         "date": "2026-11-09",
-        "impressions": 57965,
-        "cumulative": 702558
+        "impressions": 64161,
+        "cumulative": 655688
       },
       {
         "date": "2026-11-10",
-        "impressions": 57558,
-        "cumulative": 760116
+        "impressions": 64809,
+        "cumulative": 720497
       },
       {
         "date": "2026-11-11",
-        "impressions": 57474,
-        "cumulative": 817590
+        "impressions": 59408,
+        "cumulative": 779905
       },
       {
         "date": "2026-11-12",
-        "impressions": 66059,
-        "cumulative": 883649
+        "impressions": 72324,
+        "cumulative": 852229
       },
       {
         "date": "2026-11-13",
-        "impressions": 73139,
-        "cumulative": 956788
+        "impressions": 65168,
+        "cumulative": 917397
       },
       {
         "date": "2026-11-14",
-        "impressions": 45906,
-        "cumulative": 1002694
+        "impressions": 56549,
+        "cumulative": 973946
       },
       {
         "date": "2026-11-15",
-        "impressions": 43293,
-        "cumulative": 1045987
+        "impressions": 52814,
+        "cumulative": 1026760
       },
       {
         "date": "2026-11-16",
-        "impressions": 54707,
-        "cumulative": 1100694
+        "impressions": 51807,
+        "cumulative": 1078567
       },
       {
         "date": "2026-11-17",
-        "impressions": 69574,
-        "cumulative": 1170268
+        "impressions": 65769,
+        "cumulative": 1144336
       },
       {
         "date": "2026-11-18",
-        "impressions": 57592,
-        "cumulative": 1227860
+        "impressions": 62084,
+        "cumulative": 1206420
       },
       {
         "date": "2026-11-19",
-        "impressions": 78200,
-        "cumulative": 1306060
+        "impressions": 53131,
+        "cumulative": 1259551
       },
       {
         "date": "2026-11-20",
-        "impressions": 62308,
-        "cumulative": 1368368
+        "impressions": 56024,
+        "cumulative": 1315575
       },
       {
         "date": "2026-11-21",
-        "impressions": 59751,
-        "cumulative": 1428119
+        "impressions": 45648,
+        "cumulative": 1361223
       },
       {
         "date": "2026-11-22",
-        "impressions": 54519,
-        "cumulative": 1482638
+        "impressions": 45103,
+        "cumulative": 1406326
       },
       {
         "date": "2026-11-23",
-        "impressions": 58878,
-        "cumulative": 1541516
+        "impressions": 62450,
+        "cumulative": 1468776
       },
       {
         "date": "2026-11-24",
-        "impressions": 52213,
-        "cumulative": 1593729
+        "impressions": 72855,
+        "cumulative": 1541631
       },
       {
         "date": "2026-11-25",
-        "impressions": 48357,
-        "cumulative": 1642086
+        "impressions": 64302,
+        "cumulative": 1605933
       },
       {
         "date": "2026-11-26",
-        "impressions": 74223,
-        "cumulative": 1716309
+        "impressions": 59808,
+        "cumulative": 1665741
       },
       {
         "date": "2026-11-27",
-        "impressions": 55711,
-        "cumulative": 1772020
+        "impressions": 64139,
+        "cumulative": 1729880
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 45718,
+        "cumulative": 1775598
       }
     ],
     "C011": [
       {
-        "date": "2026-12-03",
-        "impressions": 71522,
-        "cumulative": 71522
-      },
-      {
         "date": "2026-12-04",
-        "impressions": 81742,
-        "cumulative": 153264
+        "impressions": 72594,
+        "cumulative": 72594
       },
       {
         "date": "2026-12-05",
-        "impressions": 54799,
-        "cumulative": 208063
+        "impressions": 68082,
+        "cumulative": 140676
       },
       {
         "date": "2026-12-06",
-        "impressions": 65563,
-        "cumulative": 273626
+        "impressions": 56004,
+        "cumulative": 196680
       },
       {
         "date": "2026-12-07",
-        "impressions": 79372,
-        "cumulative": 352998
+        "impressions": 76099,
+        "cumulative": 272779
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 76457,
+        "cumulative": 349236
       }
     ],
     "C012": [
       {
-        "date": "2026-11-17",
-        "impressions": 23561,
-        "cumulative": 23561
-      },
-      {
         "date": "2026-11-18",
-        "impressions": 29536,
-        "cumulative": 53097
+        "impressions": 24747,
+        "cumulative": 24747
       },
       {
         "date": "2026-11-19",
-        "impressions": 30134,
-        "cumulative": 83231
+        "impressions": 29353,
+        "cumulative": 54100
       },
       {
         "date": "2026-11-20",
-        "impressions": 27123,
-        "cumulative": 110354
+        "impressions": 28383,
+        "cumulative": 82483
       },
       {
         "date": "2026-11-21",
-        "impressions": 19526,
-        "cumulative": 129880
+        "impressions": 22039,
+        "cumulative": 104522
       },
       {
         "date": "2026-11-22",
-        "impressions": 20726,
-        "cumulative": 150606
+        "impressions": 23823,
+        "cumulative": 128345
       },
       {
         "date": "2026-11-23",
-        "impressions": 29255,
-        "cumulative": 179861
+        "impressions": 31552,
+        "cumulative": 159897
       },
       {
         "date": "2026-11-24",
-        "impressions": 22814,
-        "cumulative": 202675
+        "impressions": 29594,
+        "cumulative": 189491
       },
       {
         "date": "2026-11-25",
-        "impressions": 24723,
-        "cumulative": 227398
+        "impressions": 24600,
+        "cumulative": 214091
       },
       {
         "date": "2026-11-26",
-        "impressions": 24691,
-        "cumulative": 252089
+        "impressions": 27028,
+        "cumulative": 241119
       },
       {
         "date": "2026-11-27",
-        "impressions": 28803,
-        "cumulative": 280892
+        "impressions": 24097,
+        "cumulative": 265216
       },
       {
         "date": "2026-11-28",
-        "impressions": 19325,
-        "cumulative": 300217
+        "impressions": 21535,
+        "cumulative": 286751
       },
       {
         "date": "2026-11-29",
-        "impressions": 22276,
-        "cumulative": 322493
+        "impressions": 24367,
+        "cumulative": 311118
       },
       {
         "date": "2026-11-30",
-        "impressions": 26576,
-        "cumulative": 349069
+        "impressions": 26764,
+        "cumulative": 337882
       },
       {
         "date": "2026-12-01",
-        "impressions": 25684,
-        "cumulative": 374753
+        "impressions": 30174,
+        "cumulative": 368056
       },
       {
         "date": "2026-12-02",
-        "impressions": 2098,
-        "cumulative": 376851
+        "impressions": 29054,
+        "cumulative": 397110
       },
       {
         "date": "2026-12-03",
-        "impressions": 2309,
-        "cumulative": 379160
+        "impressions": 1944,
+        "cumulative": 399054
       },
       {
         "date": "2026-12-04",
-        "impressions": 2002,
-        "cumulative": 381162
+        "impressions": 2112,
+        "cumulative": 401166
       },
       {
         "date": "2026-12-05",
-        "impressions": 1469,
-        "cumulative": 382631
+        "impressions": 1625,
+        "cumulative": 402791
       },
       {
         "date": "2026-12-06",
-        "impressions": 1688,
-        "cumulative": 384319
+        "impressions": 1536,
+        "cumulative": 404327
       },
       {
         "date": "2026-12-07",
-        "impressions": 2409,
-        "cumulative": 386728
+        "impressions": 2213,
+        "cumulative": 406540
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 2361,
+        "cumulative": 408901
       }
     ]
   }
