@@ -4,8 +4,6 @@ A Python tool that checks every morning whether ad campaigns are on track to del
 
 **[▶ Live dashboard](https://campaign-pacing-monitor.lovable.app)** (no install needed) · [Streamlit version](https://campaign-pacing-monitor.streamlit.app) · [Run it locally](#how-to-run)
 
-**▶ 2-minute demo video:** _coming soon_ <!-- Replace with: [Watch the 2-minute demo](VIDEO_LINK) -->
-
 **Context:** personal project · fully synthetic data, simulated live and refreshed daily ([how](#simulated-live-data)) · built with AI assistance (see [Authorship](#authorship)).
 
 ![Pacing report preview](docs/report-preview.png)
