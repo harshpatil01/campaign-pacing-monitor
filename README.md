@@ -1,12 +1,18 @@
 # Campaign Pacing Monitor
 
-A Python tool that checks every morning whether ad campaigns are on track to deliver the impressions that were booked, and flags the ones that need attention.
+A Python report for the morning delivery check. It compares booked impressions with actual delivery and flags campaigns that may finish above or below target.
 
 **[▶ Live dashboard](https://campaign-pacing-monitor.lovable.app)** (no install needed) · [Streamlit version](https://campaign-pacing-monitor.streamlit.app) · [Run it locally](#how-to-run)
 
 **Context:** personal project · fully synthetic data, simulated live and refreshed daily ([how](#simulated-live-data)) · built with AI assistance (see [Authorship](#authorship)).
 
-![Pacing report preview](docs/report-preview.png)
+## Which campaign needs attention first?
+
+In the [fixed example](#example-output), C005 is pacing at 72.5% but is projected to finish at only 52.5% of its booking. Check the latest daily delivery before deciding how much needs to change. The dashboard uses a rolling sample, so its figures can differ.
+
+[![Dashboard showing a campaign delivery trend and campaigns to review](https://harshpatil01.github.io/harshpatil01/views/pacing.jpg)](https://campaign-pacing-monitor.lovable.app)
+
+[View the Python report preview](docs/report-preview.png) · [Explore the dashboard source](https://github.com/harshpatil01/campaign-pacing-dashboard)
 
 ## The problem
 
