@@ -11,14 +11,14 @@
         "body": [
           {
             "type": "TextBlock",
-            "text": "Pacing alert 26 Dec 2026: 5 at risk, 1 overpacing",
+            "text": "Pacing alert 27 Dec 2026: 5 at risk, 1 overpacing",
             "weight": "Bolder",
             "size": "Medium",
             "wrap": true
           },
           {
             "type": "TextBlock",
-            "text": "- C005 2026Q4_BrightwaterTelecom_CTV: projected to finish at 49.8% of booked (about 300,951 impressions short) with 12 days left. Raise delivery or plan a make-good.\n- C012 2026Q4_TidewellWater_Video: projected to finish at 60.9% of booked (about 273,913 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C008 2026Q4_JuniperBank_Native: projected to finish at 71.1% of booked (about 346,314 impressions short) with 3 days left. Raise delivery or plan a make-good.\n- C006 2026Q4_PebblePetFood_Display: projected to finish at 72.0% of booked (about 699,021 impressions short) with 21 days left. Raise delivery or plan a make-good.\n- C004 2026Q4_MossLaneFurniture_Display: projected to finish at 82.6% of booked (about 348,201 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C007 2026Q4_VelaTravel_Video: pacing at 134.2%. Cap daily delivery so it does not run out before its end date.",
+            "text": "- C005 2026Q4_BrightwaterTelecom_CTV: projected to finish at 49.1% of booked (about 305,330 impressions short) with 12 days left. Raise delivery or plan a make-good.\n- C012 2026Q4_TidewellWater_Video: projected to finish at 60.0% of booked (about 279,973 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C006 2026Q4_PebblePetFood_Display: projected to finish at 68.0% of booked (about 799,741 impressions short) with 21 days left. Raise delivery or plan a make-good.\n- C008 2026Q4_JuniperBank_Native: projected to finish at 71.3% of booked (about 344,462 impressions short) with 3 days left. Raise delivery or plan a make-good.\n- C004 2026Q4_MossLaneFurniture_Display: projected to finish at 79.7% of booked (about 405,985 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C007 2026Q4_VelaTravel_Video: pacing at 128.5%. Cap daily delivery so it does not run out before its end date.",
             "wrap": true
           },
           {
@@ -26,27 +26,27 @@
             "facts": [
               {
                 "title": "C005",
-                "value": "At risk · pacing 70.7% · projected 49.8%"
+                "value": "At risk · pacing 68.7% · projected 49.1%"
               },
               {
                 "title": "C012",
-                "value": "At risk · pacing 74.2% · projected 60.9%"
-              },
-              {
-                "title": "C008",
-                "value": "At risk · pacing 71.2% · projected 71.1%"
+                "value": "At risk · pacing 73.3% · projected 60.0%"
               },
               {
                 "title": "C006",
-                "value": "At risk · pacing 72.7% · projected 72.0%"
+                "value": "At risk · pacing 67.1% · projected 68.0%"
+              },
+              {
+                "title": "C008",
+                "value": "At risk · pacing 70.9% · projected 71.3%"
               },
               {
                 "title": "C004",
-                "value": "At risk · pacing 75.8% · projected 82.6%"
+                "value": "At risk · pacing 72.1% · projected 79.7%"
               },
               {
                 "title": "C007",
-                "value": "Overpacing · pacing 134.2% · projected 132.1%"
+                "value": "Overpacing · pacing 128.5% · projected 130.5%"
               }
             ]
           }
