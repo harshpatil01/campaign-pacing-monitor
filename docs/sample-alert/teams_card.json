@@ -11,14 +11,14 @@
         "body": [
           {
             "type": "TextBlock",
-            "text": "Pacing alert 29 Dec 2026: 5 at risk, 2 underpacing, 1 overpacing",
+            "text": "Pacing alert 30 Dec 2026: 5 at risk, 1 underpacing, 1 overpacing",
             "weight": "Bolder",
             "size": "Medium",
             "wrap": true
           },
           {
             "type": "TextBlock",
-            "text": "- C005 2026Q4_BrightwaterTelecom_CTV: projected to finish at 52.3% of booked (about 286,290 impressions short) with 12 days left. Raise delivery or plan a make-good.\n- C012 2026Q4_TidewellWater_Video: projected to finish at 62.5% of booked (about 262,395 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C008 2026Q4_JuniperBank_Native: projected to finish at 67.8% of booked (about 386,547 impressions short) with 3 days left. Raise delivery or plan a make-good.\n- C004 2026Q4_MossLaneFurniture_Display: projected to finish at 75.1% of booked (about 497,261 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C006 2026Q4_PebblePetFood_Display: projected to finish at 75.8% of booked (about 603,963 impressions short) with 21 days left. Raise delivery or plan a make-good.\n- C011 2026Q4_OrchardGrocers_Display: pacing at 94.7% but projected to recover (94.7%). Keep watching.\n- C002 2026Q4_AlderFinchCoffee_Video: pacing at 94.1% but projected to recover (95.2%). Keep watching.\n- C007 2026Q4_VelaTravel_Video: pacing at 134.0%. Cap daily delivery so it does not run out before its end date.",
+            "text": "- C005 2026Q4_BrightwaterTelecom_CTV: projected to finish at 47.7% of booked (about 313,673 impressions short) with 12 days left. Raise delivery or plan a make-good.\n- C012 2026Q4_TidewellWater_Video: projected to finish at 61.5% of booked (about 269,844 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C008 2026Q4_JuniperBank_Native: projected to finish at 67.9% of booked (about 385,102 impressions short) with 3 days left. Raise delivery or plan a make-good.\n- C006 2026Q4_PebblePetFood_Display: projected to finish at 68.0% of booked (about 800,667 impressions short) with 21 days left. Raise delivery or plan a make-good.\n- C004 2026Q4_MossLaneFurniture_Display: projected to finish at 77.3% of booked (about 453,253 impressions short) with 7 days left. Raise delivery or plan a make-good.\n- C011 2026Q4_OrchardGrocers_Display: pacing at 90.0% but projected to recover (90.0%). Keep watching.\n- C007 2026Q4_VelaTravel_Video: pacing at 131.5%. Cap daily delivery so it does not run out before its end date.",
             "wrap": true
           },
           {
@@ -26,35 +26,31 @@
             "facts": [
               {
                 "title": "C005",
-                "value": "At risk · pacing 71.9% · projected 52.3%"
+                "value": "At risk · pacing 66.7% · projected 47.7%"
               },
               {
                 "title": "C012",
-                "value": "At risk · pacing 75.6% · projected 62.5%"
+                "value": "At risk · pacing 74.7% · projected 61.5%"
               },
               {
                 "title": "C008",
-                "value": "At risk · pacing 67.9% · projected 67.8%"
-              },
-              {
-                "title": "C004",
-                "value": "At risk · pacing 68.5% · projected 75.1%"
+                "value": "At risk · pacing 67.6% · projected 67.9%"
               },
               {
                 "title": "C006",
-                "value": "At risk · pacing 74.9% · projected 75.8%"
+                "value": "At risk · pacing 69.0% · projected 68.0%"
+              },
+              {
+                "title": "C004",
+                "value": "At risk · pacing 70.8% · projected 77.3%"
               },
               {
                 "title": "C011",
-                "value": "Underpacing · pacing 94.7% · projected 94.7%"
-              },
-              {
-                "title": "C002",
-                "value": "Underpacing · pacing 94.1% · projected 95.2%"
+                "value": "Underpacing · pacing 90.0% · projected 90.0%"
               },
               {
                 "title": "C007",
-                "value": "Overpacing · pacing 134.0% · projected 132.7%"
+                "value": "Overpacing · pacing 131.5% · projected 131.7%"
               }
             ]
           }
