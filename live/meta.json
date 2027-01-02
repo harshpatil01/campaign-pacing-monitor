@@ -1,5 +1,5 @@
 {
-  "as_of": "2027-01-01",
-  "seed": 20270101,
+  "as_of": "2027-01-02",
+  "seed": 20270102,
   "note": "Simulated live data: fully synthetic, regenerated daily by pacing/simulate.py."
 }
